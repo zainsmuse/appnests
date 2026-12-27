@@ -1,33 +1,310 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AppNest — Free Android APK Apps</title><meta name="description" content="AppNest: download free Android APK apps directly, no account, no ads."><link rel="icon" href="/assets/logo.png"><style>
-*{box-sizing:border-box}body{margin:0;font-family:Poppins,system-ui,sans-serif;background:#0a0f1f;color:#eef}header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 20px;background:#0d1430;position:sticky;top:0}header img{width:44px;height:44px;border-radius:12px}nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}button,.btn{background:#7f5cff;color:#fff;border:0;padding:10px 18px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block}button.ghost{background:#1b2450}.wrap{max-width:1100px;margin:auto;padding:20px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}.card{background:#141c3d;border-radius:18px;padding:18px}.card img{width:72px;height:72px;border-radius:18px}input,textarea,select{width:100%;padding:11px;border-radius:10px;border:1px solid #334;background:#0d1430;color:#fff;margin:6px 0 12px}label{font-size:14px}.muted{color:#aab}.hero{text-align:center;padding:36px 10px}.ceo{text-align:center}.ceo .pic{position:relative;width:170px;margin:auto}.ceo .pic img{width:170px;height:170px;object-fit:cover;border-radius:50%;border:5px solid #7f5cff}.tick{position:absolute;right:8px;bottom:8px;background:#1d9bf0;color:#fff;width:30px;height:30px;border-radius:38% 62% 38% 62%;display:grid;place-items:center;font-weight:bold}dialog{border:0;border-radius:18px;background:#141c3d;color:#fff;max-width:560px;width:94%}canvas{width:100%;height:180px;background:#0d1430;border-radius:14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AppNest — Free Android APK Apps | Direct Download</title>
+<meta name="description" content="AppNest by Zain Ullah: download free Android APK apps directly. No account, no ads, verified by owner. NetPulse, Remindly, FlashLight Pro.">
+<meta name="keywords" content="AppNest, download APK, Android apps, free Android apps, direct APK download, safe APK">
+<link rel="canonical" href="https://appnests.pages.dev/">
+<meta property="og:title" content="AppNest — Free Android APK Apps"><meta property="og:description" content="Direct APK downloads, no account, no ads."><meta property="og:image" content="https://appnests.pages.dev/assets/logo.png"><meta property="og:url" content="https://appnests.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AppNest","url":"https://appnests.pages.dev/","potentialAction":{"@type":"SearchAction","target":"https://appnests.pages.dev/?q={query}","query-input":"required name=query"}}</script>
+<style>
+:root{--navy:#0a0f1f;--purple:#7f5cff;--purple2:#5b3fe0;--cyan:#22d3ee;--bg:#f4f5fb;--card:#fff;--text:#0a0f1f;--muted:#556070;--border:#e6e8f2}
+body.dark{--bg:#0a0f1f;--card:#141c3d;--text:#eef1ff;--muted:#aab3d6;--border:#26305e}
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--purple)}button,.btn{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;border:0;padding:11px 20px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;min-height:44px}
+button.ghost,.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--border)}button.danger{background:#e11d48}
+header{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;color:#fff;text-decoration:none}header .brand img{width:44px;height:44px;border-radius:12px}
+header nav{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}header nav button{background:transparent;color:#dbe2ff}header nav button.active{background:var(--purple);color:#fff}
+.strip{height:6px;background:linear-gradient(90deg,var(--purple),var(--cyan))}
+.wrap{max-width:1120px;margin:auto;padding:22px 18px 60px}
+.hero{background:radial-gradient(600px 300px at 80% 0%,rgba(34,211,238,.35),transparent),linear-gradient(135deg,#0a0f1f,#1b1450);color:#fff;border-radius:26px;padding:44px 28px;text-align:center}
+.hero h1{font-size:clamp(32px,6vw,54px);margin:8px 0}.hero p{color:#c7cdf5;max-width:640px;margin:10px auto 22px}
+.search{max-width:620px;margin:auto;display:flex;background:#fff;border-radius:999px;padding:6px}.search input{flex:1;border:0;outline:0;padding:10px 16px;font-size:16px;border-radius:999px;color:#111}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}.chip{padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--border);cursor:pointer;color:var(--text)}.chip.active{background:var(--purple);color:#fff}
+h2.sec{margin:30px 0 14px;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(10,15,31,.06)}
+.appcard{cursor:pointer;transition:.2s}.appcard:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(10,15,31,.13)}
+.appcard .top{display:flex;gap:14px;align-items:center}.appcard img.icon{width:72px;height:72px;border-radius:18px;object-fit:cover}
+.muted{color:var(--muted)}.small{font-size:13px}.stars{color:#f59e0b;letter-spacing:2px}
+.latest{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.latest img{width:92px;height:92px;border-radius:22px}
+.ceostrip{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.avatar{position:relative;width:fit-content;margin:auto}.avatar img{border-radius:50%;object-fit:cover;border:5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--purple),var(--cyan)) border-box}
+.tick{position:absolute;background:#1d9bf0;color:#fff;display:grid;place-items:center;font-weight:800;border-radius:38% 62% 42% 58%/58% 42% 62% 38%;box-shadow:0 0 0 3px var(--card)}
+.detailhead{display:flex;gap:22px;flex-wrap:wrap;align-items:center}.detailhead img.icon{width:128px;height:128px;border-radius:30px;object-fit:cover}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:20px 0}.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;text-align:center}.stat b{font-size:19px;display:block}
+.gallery{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory}.gallery img{height:380px;max-width:85vw;border-radius:20px;cursor:zoom-in;scroll-snap-align:start;border:1px solid var(--border);object-fit:cover}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:100;display:none;place-items:center}.lightbox img{max-width:94vw;max-height:90vh;border-radius:16px}.lightbox button{position:absolute;top:18px;right:18px}
+input,textarea,select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);margin:6px 0 14px;font-size:15px}
+label{font-size:14px;font-weight:600}.req{color:#e11d48}.opt{color:var(--muted);font-weight:400}
+.review{border-top:1px solid var(--border);padding:14px 0}.bar{height:10px;background:var(--border);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan))}
+table{width:100%;border-collapse:collapse;overflow-x:auto;display:block}th,td{padding:12px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.kpi b{font-size:30px}
+canvas{width:100%;background:var(--card);border:1px solid var(--border);border-radius:18px}
+.dash{display:grid;grid-template-columns:220px 1fr;gap:20px}@media(max-width:760px){.dash{grid-template-columns:1fr}.gallery img{height:300px}}
+.side{background:var(--navy);color:#fff;border-radius:20px;padding:20px;height:fit-content}.side button{display:block;width:100%;text-align:left;background:transparent;color:#dbe2ff;margin:6px 0}.side button.active{background:var(--purple);color:#fff}
+.ceohero{text-align:center;overflow:hidden;padding:0}.cover{background:linear-gradient(135deg,#0a0f1f,#3b2a8f 60%,#0e7490);color:#fff;padding:26px;display:flex;justify-content:space-between;align-items:center}
+.badge{display:inline-block;padding:5px 12px;border-radius:999px;background:#eef2ff;color:#3730a3;font-size:12px;font-weight:700}body.dark .badge{background:#26305e;color:#c7cdf5}
+footer{background:var(--navy);color:#c7cdf5;padding:34px 18px;text-align:center}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:13px 22px;border-radius:999px;z-index:200;display:none}
 </style></head><body>
-<header><img src="/assets/logo.png" alt="AppNest logo"><b style="font-size:22px">AppNest</b><nav><button onclick="show('store')">Store</button><button class="ghost" onclick="show('ceo')">CEO</button><button class="ghost" onclick="show('dash')">Dashboard</button></nav></header>
+<header>
+<a class="brand" href="#" onclick="go('store');return false"><img src="/assets/logo.png" alt="AppNest logo">AppNest</a>
+<nav>
+<button id="nav-store" class="active" onclick="go('store')">Store</button>
+<button id="nav-ceo" onclick="go('ceo')">CEO</button>
+<button id="nav-dash" onclick="go('dash')">Dashboard</button>
+<button class="ghost" onclick="toggleTheme()" aria-label="Theme">◐</button>
+</nav></header><div class="strip"></div>
+
 <main class="wrap">
-<section id="store"><div class="hero"><h1>AppNest</h1><p class="muted">Free Android APK apps. Direct download, no account, no ads.</p><input id="q" placeholder="Search apps..." oninput="render()"></div><div id="apps" class="grid"></div><div id="detail"></div></section>
-<section id="ceo" hidden><div class="ceo card"><div class="pic"><img src="/assets/ceo.jpg" alt="Zain Ullah"><span class="tick">✓</span></div><h2>Zain Ullah</h2><p style="color:#b9a7ff">CEO and Founder · AppNest</p><p class="muted">Software Engineer · Android & Web App Developer</p><p>I lead AppNest and build simple, fast Android apps. Every app in this store is made by me, and you can download it directly with no account and no ads.</p><p><a class="btn" href="mailto:uzain7285@gmail.com">Contact</a></p></div></section>
-<section id="dash" hidden><div id="login" class="card"><h2>Admin login</h2><label>Email<input id="email" value="zainsmuse@gmail.com"></label><label>Password<input id="pass" type="password"></label><button onclick="login()">Login</button><p id="lmsg" class="muted"></p></div>
-<div id="admin" hidden><h2>Dashboard <span class="muted">● Live</span></h2><div id="kpis" class="grid"></div><h3>Downloads by app</h3><canvas id="chart" width="900" height="220"></canvas><h3>Apps</h3><div id="alist"></div>
-<h3>Add / Edit app</h3><form id="form"></form>
-<h3>Change login info</h3><label>New email<input id="nemail"></label><label>New password<input id="npass" type="password"></label><button onclick="changeLogin()">Change login</button></div></section>
+<!-- STORE -->
+<section id="view-store">
+<div class="hero"><img src="/assets/logo.png" width="76" style="border-radius:20px" alt="AppNest">
+<h1>AppNest</h1><p>Free Android APK apps by Zain Ullah. Direct download — no account, no ads, verified by owner.</p>
+<div class="search"><input id="q" placeholder="Search apps..." oninput="renderApps()"><button onclick="renderApps()">Search</button></div></div>
+
+<div id="latest"></div>
+<div class="chips" id="chips"></div>
+<h2 class="sec">All Apps <span class="muted small" id="liveCount"></span></h2>
+<div class="grid" id="apps"></div>
+<div id="ceostrip" style="margin-top:30px"></div>
+</section>
+
+<!-- APP DETAIL -->
+<section id="view-detail" hidden><button class="ghost" onclick="go('store')">← Back to store</button><div id="detail" style="margin-top:16px"></div></section>
+
+<!-- CEO -->
+<section id="view-ceo" hidden><button class="ghost" onclick="go('store')">← Back to store</button>
+<div class="card ceohero" style="margin-top:16px">
+<div class="cover"><span style="display:flex;gap:10px;align-items:center;font-weight:700"><img src="/assets/logo.png" width="38" style="border-radius:10px">AppNest</span><span class="badge">OFFICIAL PROFILE</span></div>
+<div style="padding:0 24px 30px">
+<div class="avatar" style="margin-top:-58px"><img src="/assets/ceo.jpg" width="168" height="168" alt="Zain Ullah"><span class="tick" style="width:30px;height:30px;right:14px;bottom:14px;font-size:15px">✓</span></div>
+<h1 style="margin:14px 0 4px">Zain Ullah</h1>
+<p style="color:var(--purple);font-weight:700;margin:2px">CEO and Founder · AppNest</p>
+<p class="muted">Software Engineer · Android &amp; Web App Developer</p>
+<p style="max-width:640px;margin:16px auto">I lead AppNest and build simple, fast Android apps. Every app in this store is made by me, and you can download it directly with no account and no ads.</p>
+<p><span class="badge">Android apps</span> <span class="badge">Web apps</span> <span class="badge">Free APK downloads</span> <span class="badge">No ads</span></p>
+<div class="stats" id="ceostats"></div>
+<p><a class="btn" href="mailto:uzain7285@gmail.com">✉ uzain7285@gmail.com</a> <a class="btn ghost" href="https://princezain.pages.dev" target="_blank" rel="noopener">Official Site</a></p>
+</div></div>
+<div class="card" style="margin-top:20px"><h2>Professional Details</h2>
+<p><b>Role:</b> CEO and Founder, AppNest<br><b>Profession:</b> Software Engineer<br><b>Store:</b> AppNest — free Android APK apps<br><b>Status:</b> Verified developer ✓<br><b>Contact:</b> uzain7285@gmail.com · 03085801356</p></div>
+<h2 class="sec">Apps by Zain Ullah</h2><div class="grid" id="ceoapps"></div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="view-dash" hidden>
+<div id="loginBox" class="card" style="max-width:480px;margin:30px auto">
+<div style="text-align:center"><img src="/assets/logo.png" width="64" style="border-radius:16px"><h2>Admin Login</h2><p class="muted">Owner only — AppNest dashboard</p></div>
+<label>Email<input id="email" value="zainsmuse@gmail.com" autocomplete="username"></label>
+<label>Password<input id="pass" type="password" autocomplete="current-password"></label>
+<button style="width:100%;justify-content:center" onclick="login()">Login</button>
+<p id="lmsg" class="muted"></p></div>
+
+<div id="adminBox" hidden><div class="dash">
+<aside class="side"><div style="text-align:center"><div class="avatar"><img src="/assets/ceo.jpg" width="84" height="84"><span class="tick" style="width:22px;height:22px;right:4px;bottom:4px;font-size:11px">✓</span></div>
+<b>Zain Ullah</b><div class="small" style="color:#aab3d6">CEO &amp; Founder</div></div>
+<button class="active" onclick="dtab('over',this)">Overview</button>
+<button onclick="dtab('add',this)">Add / Edit App</button>
+<button onclick="dtab('settings',this)">Settings &amp; Login</button>
+<button onclick="go('store')">View Store</button>
+<button onclick="logout()">Sign Out</button></aside>
+
+<div>
+<div id="d-over"><h2>Dashboard <span class="badge">● Live database</span></h2>
+<div class="kpis" id="kpis"></div>
+<h3>Downloads by app</h3><canvas id="chart" width="900" height="260"></canvas>
+<h3>Rating breakdown</h3><div id="ratingBreak" class="card"></div>
+<h3>Your Apps</h3><div class="card" style="overflow-x:auto"><table id="alist"></table></div>
+<h3>Recent reviews</h3><div id="drevs" class="card"></div></div>
+
+<div id="d-add" hidden><h2>Add / Edit App</h2><div class="card"><form id="form"></form><p id="fmsg"></p></div></div>
+
+<div id="d-settings" hidden><h2>Settings</h2>
+<div class="card"><h3>Store</h3><label>Store name<input value="AppNest" disabled></label><p class="muted">Domain: appnests.pages.dev · Official site: princezain.pages.dev</p></div>
+<div class="card" style="margin-top:16px"><h3>Change login info</h3>
+<label>New email<input id="nemail"></label><label>New password<input id="npass" type="password"></label>
+<button onclick="changeLogin()">Change Login</button><p class="muted small">Purana login band ho jayega.</p></div>
+<div class="card" style="margin-top:16px"><h3>Health check</h3><div id="health"></div></div>
+</div>
+</div></div></div>
+</section>
 </main>
+
+<footer><img src="/assets/logo.png" width="48" style="border-radius:12px"><br><b style="color:#fff">AppNest</b><br>
+Free Android APK apps · Direct download · No ads<br>
+<span class="small">© AppNest by Zain Ullah · <a href="mailto:uzain7285@gmail.com" style="color:#22d3ee">Contact</a></span></footer>
+
+<div class="lightbox" id="lightbox" onclick="this.style.display='none'"><button>✕ Close</button><img id="lbimg"></div>
+<div class="toast" id="toast"></div>
+
 <script>
-let apps=[],token=localStorage.token||'',editId=null;
-const F=[['name','App Name *'],['icon','App Icon URL *'],['screenshots','Preview Pictures URLs (comma) *'],['downloadUrl','App Link (GitHub Release APK) *'],['packageName','Package Name *'],['developer','Company / Developer Name *'],['version','Version *'],['description','Description *'],['category','Category (optional)'],['short','Short description (optional)'],['size','Size (optional)']];
-form.innerHTML=F.map(f=>`<label>${f[1]}<input name="${f[0]}"></label>`).join('')+'<button>Save app</button> <span id="fmsg"></span>';
-function show(id){['store','ceo','dash'].forEach(x=>document.getElementById(x).hidden=x!=id)}
-async function load(){apps=(await(await fetch('/api/apps')).json()).apps;render();if(token)adminLoad()}
-function render(){let q=document.getElementById('q').value.toLowerCase();document.getElementById('apps').innerHTML=apps.filter(a=>a.published&&a.name.toLowerCase().includes(q)).map(a=>`<div class="card"><img src="${a.icon}"><h3>${a.name}</h3><p class="muted">${a.short||a.description}</p><p>v${a.version} · ${a.size||''} · ⬇ ${a.downloads||0} · ★ ${(a.rating||0).toFixed(1)}</p><button onclick="detail('${a.id}')">View</button> <a class="btn" href="/api/download/${a.id}">Download APK</a></div>`).join('')}
-function detail(id){let a=apps.find(x=>x.id==id);document.getElementById('detail').innerHTML=`<div class="card"><h2>${a.name}</h2><p>${a.description}</p><p class="muted">${a.packageName||''} · ${a.developer} · v${a.version}</p>${(a.screenshots||[]).map(s=>`<img src="${s}" style="max-width:220px;border-radius:14px;margin:6px">`).join('')}<p><a class="btn" href="/api/download/${a.id}">Download APK ${a.size||''}</a></p><h3>Reviews</h3><div id="revs">Loading...</div><label>Your name<input id="rname"></label><label>Rating<select id="rrate"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label><label>Review<textarea id="rtext"></textarea></label><button onclick="review('${a.id}')">Post review</button></div>`;loadRevs(id);scrollTo(0,document.body.scrollHeight)}
-async function loadRevs(id){let r=(await(await fetch('/api/reviews?appId='+id)).json()).reviews;revs.innerHTML=r.map(x=>`<p>★${x.rating} <b>${x.name}</b> — ${x.text}</p>`).join('')||'No reviews yet'}
-async function review(id){await fetch('/api/reviews',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({appId:id,name:rname.value,rating:+rrate.value,text:rtext.value})});loadRevs(id);load()}
-async function login(){let r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email.value,password:pass.value})});let d=await r.json();if(!r.ok){lmsg.textContent=d.error;return}token=d.token;localStorage.token=token;adminLoad()}
-async function adminLoad(){let r=await fetch('/api/admin',{headers:{authorization:'Bearer '+token}});if(!r.ok)return;let d=await r.json();loginDiv();kpis.innerHTML=`<div class="card">Apps<br><b>${d.apps.length}</b></div><div class="card">Downloads<br><b>${d.totalDownloads}</b></div><div class="card">Reviews<br><b>${d.totalReviews}</b></div><div class="card">Avg rating<br><b>${d.avgRating.toFixed(1)}</b></div>`;
-alist.innerHTML=d.apps.map(a=>`<div class="card row"><img src="${a.icon}" style="width:48px;height:48px"><b>${a.name}</b><span>⬇${a.downloads||0}</span><button onclick="editApp('${a.id}')">Edit</button><button class="ghost" onclick="delApp('${a.id}','${a.name}')">Delete</button></div>`).join('');
-let c=chart.getContext('2d');c.clearRect(0,0,900,220);let m=Math.max(1,...d.apps.map(a=>a.downloads||0));d.apps.forEach((a,i)=>{let h=160*(a.downloads||0)/m;c.fillStyle=['#7f5cff','#22d3ee','#f472b6','#fb923c'][i%4];c.fillRect(40+i*160,190-h,90,h);c.fillStyle='#fff';c.fillText(a.name,40+i*160,210)})}
-function loginDiv(){document.getElementById('login').hidden=true;document.getElementById('admin').hidden=false}
-function editApp(id){let a=apps.find(x=>x.id==id);editId=id;F.forEach(f=>form[f[0]].value=f[0]=='screenshots'?(a.screenshots||[]).join(','):(a[f[0]]||''))}
-async function delApp(id,name){if(prompt('Type app name to delete: '+name)!=name)return;await fetch('/api/apps/'+id,{method:'DELETE',headers:{authorization:'Bearer '+token}});load()}
-form.onsubmit=async e=>{e.preventDefault();let o={};F.forEach(f=>o[f[0]]=form[f[0]].value);o.screenshots=o.screenshots.split(',').map(s=>s.trim()).filter(Boolean);let r=await fetch(editId?'/api/apps/'+editId:'/api/apps',{method:editId?'PUT':'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify(o)});fmsg.textContent=r.ok?'Saved':'Error: '+(await r.json()).error;editId=null;load()};
-async function changeLogin(){let r=await fetch('/api/change-login',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify({email:nemail.value,password:npass.value})});alert(r.ok?'Login changed':'Error')}
-load();setInterval(load,15000);
+let apps=[],reviews=[],token=localStorage.token||'',editId=null,cat='All',sortBy='downloads';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stars=r=>'★★★★★'.slice(0,Math.round(r||0))+'☆☆☆☆☆'.slice(0,5-Math.round(r||0));
+function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+function toggleTheme(){document.body.classList.toggle('dark');localStorage.theme=document.body.classList.contains('dark')?'dark':'light'}
+if(localStorage.theme=='dark')document.body.classList.add('dark');
+function go(v){['store','ceo','dash','detail'].forEach(x=>$('view-'+x).hidden=x!=v);['store','ceo','dash'].forEach(x=>$('nav-'+x).classList.toggle('active',x==v||(v=='detail'&&x=='store')));scrollTo(0,0);if(v=='dash'&&token)adminLoad();if(v=='ceo')renderCeo()}
+
+async function load(){try{let d=await(await fetch('/api/apps')).json();apps=d.apps||[];reviews=d.reviews||[]}catch(e){apps=[]}
+renderChips();renderApps();renderLatest();renderCeoStrip();
+let h=location.hash.match(/#app\/(.+)/);if(h&&apps.length)openApp(decodeURIComponent(h[1]),false)}
+function cats(){return['All',...new Set(apps.filter(a=>a.published).map(a=>a.category).filter(Boolean))]}
+function renderChips(){$('chips').innerHTML=cats().map(c=>`<button class="chip ${c==cat?'active':''}" onclick="cat='${esc(c)}';renderChips();renderApps()">${esc(c)}</button>`).join('')+
+`<select style="width:auto;margin:0 0 0 auto" onchange="sortBy=this.value;renderApps()"><option value="downloads">Most downloaded</option><option value="rating">Top rated</option><option value="name">Name A–Z</option></select>`}
+function appCard(a){return`<article class="card appcard" onclick="openApp('${a.id}')">
+<div class="top"><img class="icon" src="${esc(a.icon)}" alt="${esc(a.name)} icon"><div><h3 style="margin:0">${esc(a.name)}</h3>
+<div class="stars">${stars(a.rating)} <span class="muted small">${(a.rating||0).toFixed(1)}</span></div>
+<div class="muted small">${esc(a.developer)} · v${esc(a.version)}</div></div></div>
+<p class="muted">${esc(a.short||a.description)}</p>
+<p class="small">⬇ ${a.downloads||0} downloads · ${esc(a.size||'')} ${a.category?'· '+esc(a.category):''}</p>
+<button onclick="event.stopPropagation();openApp('${a.id}')">View Details</button>
+<a class="btn ghost" href="/api/download/${a.id}" onclick="event.stopPropagation()">Download APK</a></article>`}
+function renderApps(){let q=($('q').value||'').toLowerCase();
+let list=apps.filter(a=>a.published&&(cat=='All'||a.category==cat)&&(a.name+' '+a.description+' '+(a.category||'')).toLowerCase().includes(q));
+list.sort((a,b)=>sortBy=='name'?a.name.localeCompare(b.name):sortBy=='rating'?(b.rating||0)-(a.rating||0):(b.downloads||0)-(a.downloads||0));
+$('apps').innerHTML=list.map(appCard).join('')||'<div class="card">No apps found.</div>';
+$('liveCount').textContent='· '+list.length+' apps · live'}
+function renderLatest(){let a=apps.filter(x=>x.published)[0];if(!a)return;
+$('latest').innerHTML=`<h2 class="sec">Latest Release</h2><div class="card latest"><img src="${esc(a.icon)}">
+<div style="flex:1;min-width:220px"><span class="badge">LATEST</span><h3 style="margin:6px 0">${esc(a.name)} v${esc(a.version)}</h3>
+<p class="muted">${esc(a.short||a.description)}</p></div>
+<button onclick="openApp('${a.id}')">View</button><a class="btn" href="/api/download/${a.id}">⬇ Download APK ${esc(a.size||'')}</a></div>`}
+function renderCeoStrip(){$('ceostrip').innerHTML=`<div class="card ceostrip">
+<div class="avatar" style="margin:0"><img src="/assets/ceo.jpg" width="76" height="76"><span class="tick" style="width:22px;height:22px;right:2px;bottom:2px;font-size:11px">✓</span></div>
+<div style="flex:1;min-width:200px"><b>Meet our CEO — Zain Ullah</b><div class="muted">CEO and Founder of AppNest. Every app here is made and verified by me.</div></div>
+<button onclick="go('ceo')">CEO Profile</button></div>`}
+function renderCeo(){let pub=apps.filter(a=>a.published);
+$('ceostats').innerHTML=[[pub.length,'Apps'],[pub.reduce((n,a)=>n+(a.downloads||0),0),'Downloads'],
+[(reviews.length?reviews.reduce((n,r)=>n+r.rating,0)/reviews.length:0).toFixed(1),'Avg Rating'],[cats().length-1,'Categories']]
+.map(s=>`<div class="stat"><b>${s[0]}</b>${s[1]}</div>`).join('');
+$('ceoapps').innerHTML=pub.map(appCard).join('')}
+
+function openApp(id,push=true){let a=apps.find(x=>x.id==id);if(!a)return;
+if(push)location.hash='app/'+id;
+document.title=a.name+' APK Download | AppNest';
+let rs=reviews.filter(r=>r.appId==id);
+let rel=apps.filter(x=>x.published&&x.id!=id).slice(0,3);
+$('detail').innerHTML=`
+<div class="card"><div class="detailhead"><img class="icon" src="${esc(a.icon)}" alt="${esc(a.name)}">
+<div style="flex:1;min-width:240px"><span class="badge">${esc(a.category||'App')}</span>
+<h1 style="margin:8px 0 4px">${esc(a.name)}</h1>
+<div class="stars" style="font-size:20px">${stars(a.rating)} <span class="muted small">${(a.rating||0).toFixed(1)} · ${rs.length} reviews</span></div>
+<p class="muted">by <b>${esc(a.developer)}</b> · Verified by owner ✓</p>
+<p><a class="btn" style="font-size:17px;padding:14px 28px" href="/api/download/${a.id}">⬇ Download APK ${esc(a.size||'')}</a>
+<button class="ghost" onclick="shareApp('${esc(a.name)}')">Share</button></p>
+<p class="muted small">Direct download start hoga — site se bahar nahi jana parega.</p></div></div>
+<div class="stats">
+<div class="stat"><b>${a.downloads||0}</b>Downloads</div>
+<div class="stat"><b>v${esc(a.version)}</b>Version</div>
+<div class="stat"><b>${esc(a.size||'—')}</b>Size</div>
+<div class="stat"><b>${esc(a.minAndroid||'Android')}</b>Requires</div>
+<div class="stat"><b>${esc(a.updated||'—')}</b>Updated</div></div></div>
+
+<h2 class="sec">Preview Pictures</h2>
+<div class="gallery">${(a.screenshots||[]).map(s=>`<img src="${esc(s)}" alt="${esc(a.name)} preview" onclick="lb('${esc(s)}')">`).join('')||'<p class="muted">No previews</p>'}</div>
+
+<div class="card"><h2>About this app</h2><p style="line-height:1.7">${esc(a.description)}</p>
+${a.whatsNew?`<h3>What's New</h3><p>${esc(a.whatsNew)}</p>`:''}
+<h3>App Info</h3><p class="muted">
+Package: <b>${esc(a.packageName)}</b><br>Developer: <b>${esc(a.developer)}</b><br>
+Version: <b>${esc(a.version)}</b>${a.build?' (build '+esc(a.build)+')':''}<br>
+Category: ${esc(a.category||'—')}<br>Size: ${esc(a.size||'—')}<br>
+${a.permissions?`Permissions: ${esc(a.permissions)}<br>`:''}
+${a.sha256?`SHA-256: <code class="small">${esc(a.sha256)}</code> <button class="ghost" onclick="navigator.clipboard.writeText('${esc(a.sha256)}');toast('SHA-256 copied')">Copy</button><br>`:''}
+Verified by owner ✓</p>
+<h3>How to install</h3><p class="muted">1. Download APK dabao &nbsp; 2. File open karo &nbsp; 3. Agar phone pooche to "Install from this source" allow karo &nbsp; 4. Install — done.</p></div>
+
+<div class="card" style="margin-top:20px"><h2>Reviews &amp; Ratings</h2>
+<div style="display:flex;gap:26px;flex-wrap:wrap;align-items:center">
+<div style="text-align:center"><div style="font-size:52px;font-weight:800">${(a.rating||0).toFixed(1)}</div><div class="stars">${stars(a.rating)}</div><div class="muted small">${rs.length} reviews</div></div>
+<div style="flex:1;min-width:220px">${[5,4,3,2,1].map(n=>{let c=rs.filter(r=>r.rating==n).length;let p=rs.length?c/rs.length*100:0;
+return`<div style="display:flex;gap:10px;align-items:center;margin:5px 0"><span>${n}★</span><div class="bar" style="flex:1"><i style="width:${p}%"></i></div><span class="muted small">${c}</span></div>`}).join('')}</div></div>
+<div id="revs">${rs.map(r=>`<div class="review"><span class="stars">${stars(r.rating)}</span> <b>${esc(r.name)}</b>
+<span class="muted small">${r.at?new Date(r.at).toLocaleDateString():''}</span><p style="margin:6px 0">${esc(r.text)}</p></div>`).join('')||'<p class="muted">No reviews yet — pehla review tum do.</p>'}</div>
+<h3>Write a review</h3>
+<label>Your name<input id="rname" placeholder="Name"></label>
+<label>Rating<select id="rrate"><option value="5">★★★★★ 5</option><option value="4">★★★★ 4</option><option value="3">★★★ 3</option><option value="2">★★ 2</option><option value="1">★ 1</option></select></label>
+<label>Review<textarea id="rtext" rows="3" placeholder="App kaisa laga?"></textarea></label>
+<button onclick="postReview('${a.id}')">Post Review</button></div>
+
+${rel.length?`<h2 class="sec">More Apps</h2><div class="grid">${rel.map(appCard).join('')}</div>`:''}`;
+go('detail')}
+function lb(src){$('lbimg').src=src;$('lightbox').style.display='grid'}
+function shareApp(name){let url=location.href;if(navigator.share)navigator.share({title:name+' — AppNest',url});else{navigator.clipboard.writeText(url);toast('Link copied')}}
+async function postReview(id){let name=$('rname').value.trim(),text=$('rtext').value.trim();
+if(!name||!text)return toast('Name aur review likho');
+let r=await fetch('/api/reviews',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({appId:id,name,rating:+$('rrate').value,text})});
+if(r.ok){toast('Review posted ✓');await load();openApp(id,false)}else toast('Error: '+(await r.json()).error)}
+
+/* DASHBOARD */
+const F=[['name','App Name',1],['icon','App Icon URL',1],['screenshots','Preview Pictures URLs (comma separated)',1],
+['downloadUrl','App Link — APK/AAB direct link',1],['packageName','Package Name',1],['developer','Company / Developer Name',1],
+['version','Version',1],['description','Description',1],
+['category','Category',0],['short','Short description',0],['size','Size',0],['minAndroid','Minimum Android',0],
+['whatsNew',"What's New",0],['permissions','Permissions',0],['sha256','SHA-256',0],['build','Build number',0]];
+$('form').innerHTML=F.map(f=>`<label>${f[1]} ${f[2]?'<span class="req">* required</span>':'<span class="opt">(optional)</span>'}
+${f[0]=='description'||f[0]=='whatsNew'?`<textarea name="${f[0]}" rows="3"></textarea>`:`<input name="${f[0]}">`}</label>`).join('')+
+`<button>Save App</button> <button type="button" class="ghost" onclick="editId=null;$('form').reset();toast('Form cleared')">Clear / New</button>`;
+function dtab(id,btn){['over','add','settings'].forEach(x=>$('d-'+x).hidden=x!=id);
+btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+async function login(){let r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:$('email').value,password:$('pass').value})});
+let d=await r.json();if(!r.ok){$('lmsg').textContent=d.error;return}
+token=d.token;localStorage.token=token;toast('Welcome back, Zain Ullah');adminLoad()}
+function logout(){token='';localStorage.removeItem('token');$('adminBox').hidden=true;$('loginBox').hidden=false}
+async function adminLoad(){let r=await fetch('/api/admin',{headers:{authorization:'Bearer '+token}});
+if(!r.ok){$('adminBox').hidden=true;$('loginBox').hidden=false;return}
+let d=await r.json();apps=d.apps;reviews=d.reviews||reviews;
+$('loginBox').hidden=true;$('adminBox').hidden=false;
+$('kpis').innerHTML=[['Published Apps',d.apps.filter(a=>a.published).length,'#7f5cff'],['Total Downloads',d.totalDownloads,'#22d3ee'],
+['Downloads (7 days)',d.weekDownloads,'#f472b6'],['Avg Rating',d.avgRating.toFixed(1)+' ★','#fb923c']]
+.map(k=>`<div class="card kpi"><span class="muted">${k[0]}</span><br><b style="color:${k[2]}">${k[1]}</b></div>`).join('');
+let c=$('chart').getContext('2d');c.clearRect(0,0,900,260);
+let m=Math.max(1,...d.apps.map(a=>a.downloads||0));
+d.apps.forEach((a,i)=>{let h=180*(a.downloads||0)/m;c.fillStyle=['#7f5cff','#22d3ee','#f472b6','#fb923c','#34d399'][i%5];
+c.fillRect(50+i*170,220-h,100,h);c.fillStyle=getComputedStyle(document.body).getPropertyValue('--text');
+c.font='15px Poppins';c.fillText(a.name,50+i*170,245);c.fillText(a.downloads||0,50+i*170,210-h)});
+$('ratingBreak').innerHTML=[5,4,3,2,1].map(n=>{let cnt=reviews.filter(r=>r.rating==n).length;let p=reviews.length?cnt/reviews.length*100:0;
+return`<div style="display:flex;gap:10px;align-items:center;margin:6px 0"><span>${n}★</span><div class="bar" style="flex:1"><i style="width:${p}%"></i></div><span class="muted">${cnt}</span></div>`}).join('');
+$('alist').innerHTML='<tr><th>App</th><th>Version</th><th>Downloads</th><th>Rating</th><th>Status</th><th>Actions</th></tr>'+
+d.apps.map(a=>`<tr><td><img src="${esc(a.icon)}" width="38" style="border-radius:10px;vertical-align:middle"> <b>${esc(a.name)}</b></td>
+<td>v${esc(a.version)}</td><td>${a.downloads||0}</td><td>${(a.rating||0).toFixed(1)} ★</td>
+<td>${a.published?'<span class="badge">Published</span>':'<span class="badge">Hidden</span>'}</td>
+<td><button class="ghost" onclick="openApp('${a.id}')">View</button>
+<button class="ghost" onclick="editApp('${a.id}')">Edit</button>
+<button class="ghost" onclick="togglePub('${a.id}')">${a.published?'Unpublish':'Publish'}</button>
+<button class="danger" onclick="delApp('${a.id}','${esc(a.name)}')">Delete</button></td></tr>`).join('');
+$('drevs').innerHTML=reviews.slice(-10).reverse().map(r=>`<div class="review"><span class="stars">${stars(r.rating)}</span> <b>${esc(r.name)}</b> <span class="muted small">on ${esc((apps.find(a=>a.id==r.appId)||{}).name||r.appId)}</span><p style="margin:5px 0">${esc(r.text)}</p>
+<button class="ghost" onclick="delReview('${r.id}')">Delete review</button></div>`).join('')||'<p class="muted">No reviews yet</p>';
+$('health').innerHTML=d.apps.map(a=>{let miss=F.filter(f=>f[2]&&!(f[0]=='screenshots'?a.screenshots?.length:a[f[0]])).map(f=>f[1]);
+return`<p>${miss.length?'⚠️':'✅'} <b>${esc(a.name)}</b> ${miss.length?'missing: '+miss.join(', '):'complete'}</p>`}).join('')}
+function editApp(id){let a=apps.find(x=>x.id==id);editId=id;
+F.forEach(f=>$('form')[f[0]].value=f[0]=='screenshots'?(a.screenshots||[]).join(', '):(a[f[0]]||''));
+document.querySelectorAll('.side button')[1].click();toast('Editing '+a.name)}
+async function togglePub(id){await fetch('/api/apps/'+id+'/toggle',{method:'POST',headers:{authorization:'Bearer '+token}});adminLoad();load()}
+async function delApp(id,name){if(prompt('Delete confirm — app ka naam type karo: '+name)!=name)return;
+await fetch('/api/apps/'+id,{method:'DELETE',headers:{authorization:'Bearer '+token}});toast('Deleted');adminLoad();load()}
+async function delReview(id){await fetch('/api/reviews/'+id,{method:'DELETE',headers:{authorization:'Bearer '+token}});adminLoad();load()}
+$('form').onsubmit=async e=>{e.preventDefault();let o={};
+F.forEach(f=>o[f[0]]=$('form')[f[0]].value.trim());
+o.screenshots=o.screenshots.split(',').map(s=>s.trim()).filter(Boolean);
+let miss=F.filter(f=>f[2]&&!(f[0]=='screenshots'?o.screenshots.length:o[f[0]]));
+if(miss.length){$('fmsg').textContent='Required missing: '+miss.map(f=>f[1]).join(', ');return}
+let r=await fetch(editId?'/api/apps/'+editId:'/api/apps',{method:editId?'PUT':'POST',
+headers:{'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify(o)});
+$('fmsg').textContent=r.ok?'✅ Saved — store par live hai':'Error: '+(await r.json()).error;
+if(r.ok){editId=null;$('form').reset();adminLoad();load()}};
+async function changeLogin(){let r=await fetch('/api/change-login',{method:'POST',
+headers:{'content-type':'application/json',authorization:'Bearer '+token},
+body:JSON.stringify({email:$('nemail').value,password:$('npass').value})});
+toast(r.ok?'Login changed — dobara login karo':'Error');if(r.ok)logout()}
+
+load();setInterval(()=>{if(!$('view-store').hidden||!$('view-detail').hidden)load()},15000);
+setInterval(()=>{if(!$('view-dash').hidden&&token)adminLoad()},10000);
 </script></body></html>
