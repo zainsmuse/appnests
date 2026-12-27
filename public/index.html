@@ -18,7 +18,7 @@ a{color:var(--purple)}button,.btn{background:linear-gradient(135deg,var(--purple
 button.ghost,.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--border)}button.danger{background:#e11d48}
 header{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;color:#fff;text-decoration:none}header .brand img{width:44px;height:44px;border-radius:12px}
-header nav{margin-left:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap}header nav button{background:transparent;color:#dbe2ff;justify-content:center;padding:8px 16px;min-height:40px;font-weight:500;font-size:15px}header nav button.active{background:var(--purple2);color:#fff;font-weight:600}header nav button.themebtn{width:44px;height:44px;min-height:44px;padding:0;flex:none;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);color:#fff}header nav button.themebtn svg{width:20px;height:20px;display:block}
+header nav{margin-left:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap}header nav button{background:transparent;color:#dbe2ff;justify-content:center;text-align:center;padding:8px 16px;min-height:40px;font-weight:500;font-size:15px}header nav button.active{background:var(--purple2);color:#fff;font-weight:600}header nav button.themebtn{width:44px;height:44px;min-width:44px;min-height:44px;aspect-ratio:1;padding:0;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);color:#fff}header nav button.themebtn svg{width:20px;height:20px;display:block}
 .strip{height:6px;background:linear-gradient(90deg,var(--purple),var(--cyan))}
 .wrap{max-width:1120px;margin:auto;padding:22px 18px 60px}
 .hero{background:radial-gradient(600px 300px at 80% 0%,rgba(34,211,238,.35),transparent),linear-gradient(135deg,#0a0f1f,#1b1450);color:#fff;border-radius:26px;padding:44px 28px;text-align:center}
@@ -35,8 +35,8 @@ h2.sec{margin:30px 0 14px;font-size:24px}
 .avatar{position:relative;width:fit-content;margin:auto;line-height:0}.avatar img{display:block;border-radius:50%;object-fit:cover;border:6px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--purple),var(--cyan)) border-box;box-shadow:0 0 0 4px var(--card),0 18px 38px rgba(10,15,31,.28)}
 .tick{position:absolute;width:30px;height:30px;right:14px;bottom:14px;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 2px 4px rgba(10,15,31,.35));pointer-events:none}
 .avatar.small .tick{width:22px;height:22px;right:4px;bottom:4px}
-.ceostrip{display:flex;gap:16px;align-items:center;margin-top:20px;cursor:pointer}.ceostrip .avatar{margin:0;flex:none}.ceostrip img{width:62px;height:62px;border-width:2.5px;box-shadow:0 0 0 2px var(--card),0 6px 16px rgba(10,15,31,.18)}.ceostrip .tick{width:18px;height:18px;right:0;bottom:0}
-@media(max-width:640px){header{padding:10px 14px}header nav{order:3;width:100%;margin-left:0;flex-wrap:nowrap;gap:2px}header nav button{flex:none;padding:8px 13px;white-space:nowrap;font-size:14.5px}header nav button.themebtn{margin-left:auto;width:42px;height:42px;min-height:42px}.wrap{padding:16px 12px 48px}.hero{padding:32px 16px}.search button{padding:10px 14px}.detailhead img.icon{width:96px;height:96px}.ceostrip{flex-wrap:wrap}}
+.ceostrip{display:flex;gap:16px;align-items:center;margin-top:20px;cursor:pointer}.ceostrip .avatar{margin:0;flex:none}.ceostrip img{width:62px;height:62px;border-width:1px;box-shadow:0 4px 12px rgba(10,15,31,.14)}.ceostrip .tick{width:18px;height:18px;right:0;bottom:0}
+@media(max-width:640px){.wrap{padding:16px 12px 48px}.hero{padding:32px 16px}.search button{padding:10px 14px}.detailhead img.icon{width:96px;height:96px}.ceostrip{flex-wrap:wrap}}
 .detailhead{display:flex;gap:22px;flex-wrap:wrap;align-items:center}.detailhead img.icon{width:128px;height:128px;border-radius:30px;object-fit:cover}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:20px 0}.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;text-align:center}.stat b{font-size:19px;display:block}
 .gallery{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory}.gallery img{height:380px;max-width:85vw;border-radius:20px;cursor:zoom-in;scroll-snap-align:start;border:1px solid var(--border);object-fit:cover}
@@ -65,9 +65,9 @@ canvas{height:auto;display:block}
  header{flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px}
  header .brand{font-size:20px}
  header .brand img{width:40px;height:40px}
- header nav{order:3;width:100%;margin-left:0;display:grid;grid-template-columns:1fr 1fr 1.35fr 44px;gap:6px;align-items:center}
- header nav button{width:100%;min-height:44px;padding:9px 6px;font-size:15px;white-space:nowrap;justify-content:center}
- header nav button.themebtn{width:44px;height:44px;min-height:44px;margin-left:0;justify-self:end}
+ header nav{order:3;width:100%;margin-left:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 44px;gap:6px;align-items:center}
+ header nav button{width:100%;min-width:0;min-height:44px;padding:9px 4px;font-size:15px;line-height:1.2;white-space:nowrap;justify-content:center;text-align:center}
+ header nav button.themebtn{width:44px;height:44px;min-width:44px;min-height:44px;aspect-ratio:1;margin-left:0;justify-self:end;display:grid;place-items:center;border-radius:50%}
  header nav button.themebtn svg{width:21px;height:21px}
  .wrap{width:100%;padding:16px 12px 48px}
  .dash{grid-template-columns:1fr;gap:14px}
@@ -86,9 +86,9 @@ canvas{height:auto;display:block}
  table{display:table}
 }
 @media(max-width:380px){
- header nav{grid-template-columns:1fr .8fr 1.3fr 42px;gap:4px}
- header nav button{font-size:14px;padding:8px 4px}
- header nav button.themebtn{width:42px;height:42px;min-height:42px}
+ header nav{grid-template-columns:repeat(3,minmax(0,1fr)) 42px;gap:4px}
+ header nav button{font-size:14px;padding:8px 2px}
+ header nav button.themebtn{width:42px;height:42px;min-width:42px;min-height:42px}
  .side button{flex:1 1 42%;font-size:13.5px;padding:8px 8px}
  .kpi{padding:14px}
 }
