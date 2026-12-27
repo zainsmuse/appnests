@@ -186,18 +186,28 @@ Free Android APK apps · Direct download · No ads<br>
 <div class="toast" id="toast"></div>
 
 <script>
-let apps=[],reviews=[],token=localStorage.token||'',editId=null,cat='All',sortBy='downloads';
+let apps=[],reviews=[],token=localStorage.token||'',editId=null,cat='All',sortBy='downloads',currentView='store',currentAppId=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stars=r=>'★★★★★'.slice(0,Math.round(r||0))+'☆☆☆☆☆'.slice(0,5-Math.round(r||0));
 function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
 function toggleTheme(){document.body.classList.toggle('dark');localStorage.theme=document.body.classList.contains('dark')?'dark':'light'}
 if(localStorage.theme=='dark')document.body.classList.add('dark');
-function go(v){['store','ceo','dash','detail'].forEach(x=>$('view-'+x).hidden=x!=v);['store','ceo','dash'].forEach(x=>$('nav-'+x).classList.toggle('active',x==v||(v=='detail'&&x=='store')));scrollTo(0,0);if(v=='dash'&&token)adminLoad();if(v=='ceo')renderCeo()}
+function go(v,keepScroll=false){currentView=v;if(v!='detail'){currentAppId=null;if(location.hash.startsWith('#app/'))history.replaceState(null,'',location.pathname+location.search);document.title='AppNest — Free Android APK Apps | Direct Download'}
+['store','ceo','dash','detail'].forEach(x=>$('view-'+x).hidden=x!=v);['store','ceo','dash'].forEach(x=>$('nav-'+x).classList.toggle('active',x==v||(v=='detail'&&x=='store')));if(!keepScroll)scrollTo(0,0);if(v=='dash'&&token)adminLoad();if(v=='ceo')renderCeo()}
 
-async function load(){try{let d=await(await fetch('/api/apps')).json();apps=d.apps||[];reviews=d.reviews||[]}catch(e){apps=[]}
+async function load(initial=false){try{let d=await(await fetch('/api/apps')).json();apps=d.apps||[];reviews=d.reviews||[]}catch(e){apps=[]}
 renderChips();renderApps();renderLatest();
-let h=location.hash.match(/#app\/(.+)/);if(h&&apps.length)openApp(decodeURIComponent(h[1]),false)}
+if(initial){let h=location.hash.match(/#app\/(.+)/);if(h&&apps.length)openApp(decodeURIComponent(h[1]),false);return}
+// Live refresh: update data in place, NEVER navigate away from the current view.
+// (Previously every refresh re-read #app/<id> from the hash and reopened that app,
+//  e.g. NetPulse, while the user was working in Dashboard/CEO/Store.)
+if(currentView=='ceo')renderCeo();
+else if(currentView=='detail'&&currentAppId){
+  let typing=($('rname')&&$('rname').value)||($('rtext')&&$('rtext').value);
+  let lbOpen=$('lightbox').style.display=='grid';
+  if(!typing&&!lbOpen)openApp(currentAppId,false,true);
+}}
 function cats(){return['All',...new Set(apps.filter(a=>a.published).map(a=>a.category).filter(Boolean))]}
 function renderChips(){$('chips').innerHTML=cats().map(c=>`<button class="chip ${c==cat?'active':''}" onclick="cat='${esc(c)}';renderChips();renderApps()">${esc(c)}</button>`).join('')+
 `<select style="width:auto;margin:0 0 0 auto" onchange="sortBy=this.value;renderApps()"><option value="downloads">Most downloaded</option><option value="rating">Top rated</option><option value="name">Name A–Z</option></select>`}
@@ -225,7 +235,7 @@ $('ceostats').innerHTML=[[pub.length,'Apps'],[pub.reduce((n,a)=>n+(a.downloads||
 .map(s=>`<div class="stat"><b>${s[0]}</b>${s[1]}</div>`).join('');
 $('ceoapps').innerHTML=pub.map(appCard).join('')}
 
-function openApp(id,push=true){let a=apps.find(x=>x.id==id);if(!a)return;
+function openApp(id,push=true,keepScroll=false){let a=apps.find(x=>x.id==id);if(!a)return;currentAppId=id;
 if(push)location.hash='app/'+id;
 document.title=a.name+' APK Download | AppNest';
 let rs=reviews.filter(r=>r.appId==id);
@@ -274,7 +284,7 @@ return`<div style="display:flex;gap:10px;align-items:center;margin:5px 0"><span>
 <button onclick="postReview('${a.id}')">Post Review</button></div>
 
 ${rel.length?`<h2 class="sec">More Apps</h2><div class="grid">${rel.map(appCard).join('')}</div>`:''}`;
-go('detail')}
+go('detail',keepScroll)}
 let lbList=[],lbIdx=0;function lb(src,list){lbList=list||[src];lbIdx=Math.max(0,lbList.indexOf(src));showLb()}
 function showLb(){$('lbimg').src=lbList[lbIdx];$('lbcount').textContent=(lbIdx+1)+' / '+lbList.length;$('lightbox').style.display='grid'}
 function stepLb(d){lbIdx=(lbIdx+d+lbList.length)%lbList.length;showLb()}
@@ -367,6 +377,9 @@ headers:{'content-type':'application/json',authorization:'Bearer '+token},
 body:JSON.stringify({email:$('nemail').value,password:$('npass').value})});
 toast(r.ok?'Login changed — dobara login karo':'Error');if(r.ok)logout()}
 
-load();setInterval(()=>{if(!$('view-store').hidden||!$('view-detail').hidden)load()},15000);
+addEventListener('hashchange',()=>{let h=location.hash.match(/#app\/(.+)/);
+if(h){let id=decodeURIComponent(h[1]);if(!(currentView=='detail'&&currentAppId==id))openApp(id,false)}
+else if(currentView=='detail')go('store')});
+load(true);setInterval(()=>{if(currentView=='store'||currentView=='detail'||currentView=='ceo')load()},15000);
 setInterval(()=>{if(!$('view-dash').hidden&&token)adminLoad()},10000);
 </script></body></html>
