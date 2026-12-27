@@ -53,6 +53,7 @@ canvas{width:100%;background:var(--card);border:1px solid var(--border);border-r
 .ceohero{text-align:center;overflow:hidden;padding:0}.cover{position:relative;overflow:hidden;min-height:168px;background:radial-gradient(420px 220px at 85% 0%,rgba(34,211,238,.45),transparent 65%),radial-gradient(380px 240px at 8% 100%,rgba(127,92,255,.55),transparent 65%),linear-gradient(135deg,#0a0f1f,#3b2a8f 58%,#0e7490);color:#fff;padding:24px 26px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.cover .brandline{display:flex;gap:10px;align-items:center;font-weight:700;font-size:20px;position:relative;z-index:1}.cover .brandline img{width:42px;height:42px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.3)}.cover .official{position:relative;z-index:1;padding:8px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.10);color:#fff;font-size:12px;font-weight:700;letter-spacing:1.6px;white-space:nowrap}@media(max-width:520px){.cover{min-height:148px;padding:18px}.cover .brandline{font-size:17px}.cover .official{font-size:10px;padding:7px 10px;letter-spacing:1.1px}}
 .badge{display:inline-block;padding:5px 12px;border-radius:999px;background:#eef2ff;color:#3730a3;font-size:12px;font-weight:700}body.dark .badge{background:#26305e;color:#c7cdf5}
 footer{background:var(--navy);color:#c7cdf5;padding:34px 18px;text-align:center}
+.announce{background:#eeeaff;color:#3730a3;text-align:center;padding:10px 16px;font-weight:600}body.dark .announce{background:#26305e;color:#dbe2ff}.storegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.previewimg{width:84px;height:84px;object-fit:cover;border-radius:18px;border:1px solid var(--border)}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:13px 22px;border-radius:999px;z-index:200;display:none}
 
 /* Mobile responsiveness fix (dashboard) */
@@ -108,22 +109,22 @@ canvas{height:auto;display:block}
 }
 </style></head><body>
 <header>
-<a class="brand" href="#" onclick="go('store');return false"><img src="/assets/logo.png" alt="AppNest logo">AppNest</a>
+<a class="brand" href="#" onclick="go('store');return false"><img id="brandLogo" src="/assets/logo.png" alt="Store logo"><span id="brandName">AppNest</span></a>
 <nav>
 <button id="nav-store" class="active" onclick="go('store')">Store</button>
 <button id="nav-ceo" onclick="go('ceo')">CEO</button>
 <button id="nav-dash" onclick="go('dash')">Dashboard</button>
 <button class="themebtn" onclick="toggleTheme()" aria-label="Theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-</nav></header><div class="strip"></div>
+</nav></header><div class="strip"></div><div id="announce" class="announce" hidden></div>
 
 <main class="wrap">
 <!-- STORE -->
 <section id="view-store">
-<div class="hero"><img src="/assets/logo.png" width="76" style="border-radius:20px" alt="AppNest">
-<h1>AppNest</h1><p>Free Android APK apps by Zain Ullah. Direct download — no account, no ads, verified by owner.</p>
+<div class="hero"><img id="heroLogo" src="/assets/logo.png" width="76" style="border-radius:20px" alt="Store logo">
+<h1 id="heroName">AppNest</h1><p id="heroTagline">Free Android APK apps by Zain Ullah. Direct download — no account, no ads, verified by owner.</p>
 <div class="search"><input id="q" placeholder="Search apps..." oninput="renderApps()"><button onclick="renderApps()">Search</button></div></div>
 
-<div class="card ceostrip" onclick="go('ceo')" role="button" aria-label="Meet the CEO"><div class="avatar"><img src="/assets/ceo.jpg" alt="Zain Ullah"><svg class="tick" viewBox="0 0 100 100" aria-label="Verified" role="img"><polygon fill="#1d9bf0" points="50.0,0.0 60.9,9.4 75.0,6.7 79.7,20.3 93.3,25.0 90.6,39.1 100.0,50.0 90.6,60.9 93.3,75.0 79.7,79.7 75.0,93.3 60.9,90.6 50.0,100.0 39.1,90.6 25.0,93.3 20.3,79.7 6.7,75.0 9.4,60.9 0.0,50.0 9.4,39.1 6.7,25.0 20.3,20.3 25.0,6.7 39.1,9.4"/><path d="M32 51l12 12 24-27" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="flex:1;min-width:180px"><span class="badge">MEET OUR CEO</span><h3 style="margin:6px 0 2px">Zain Ullah</h3><p class="muted" style="margin:0">CEO and Founder · AppNest</p></div><button>View Profile</button></div>
+<div class="card ceostrip" onclick="go('ceo')" role="button" aria-label="Meet the CEO"><div class="avatar"><img id="stripCeoPhoto" src="/assets/ceo.jpg" alt="CEO"><svg class="tick" viewBox="0 0 100 100" aria-label="Verified" role="img"><polygon fill="#1d9bf0" points="50.0,0.0 60.9,9.4 75.0,6.7 79.7,20.3 93.3,25.0 90.6,39.1 100.0,50.0 90.6,60.9 93.3,75.0 79.7,79.7 75.0,93.3 60.9,90.6 50.0,100.0 39.1,90.6 25.0,93.3 20.3,79.7 6.7,75.0 9.4,60.9 0.0,50.0 9.4,39.1 6.7,25.0 20.3,20.3 25.0,6.7 39.1,9.4"/><path d="M32 51l12 12 24-27" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="flex:1;min-width:180px"><span class="badge">MEET OUR CEO</span><h3 id="stripCeoName" style="margin:6px 0 2px">Zain Ullah</h3><p id="stripCeoRole" class="muted" style="margin:0">CEO and Founder · AppNest</p></div><button>View Profile</button></div>
 <div id="latest"></div>
 <div class="chips" id="chips"></div>
 <h2 class="sec">All Apps <span class="muted small" id="liveCount"></span></h2>
@@ -136,36 +137,37 @@ canvas{height:auto;display:block}
 <!-- CEO -->
 <section id="view-ceo" hidden><button class="ghost" onclick="go('store')">← Back to store</button>
 <div class="card ceohero" style="margin-top:16px">
-<div class="cover"><span class="brandline"><img src="/assets/logo.png" alt="AppNest logo">AppNest</span><span class="official">OFFICIAL PROFILE</span></div>
+<div class="cover"><span class="brandline"><img id="coverLogo" src="/assets/logo.png" alt="Store logo"><span id="coverName">AppNest</span></span><span class="official">OFFICIAL PROFILE</span></div>
 <div style="padding:0 24px 30px">
-<div class="avatar" style="margin-top:-84px"><img src="/assets/ceo.jpg" width="168" height="168" alt="Zain Ullah"><svg class="tick" viewBox="0 0 100 100" aria-label="Verified" role="img"><polygon fill="#1d9bf0" points="50.0,0.0 60.9,9.4 75.0,6.7 79.7,20.3 93.3,25.0 90.6,39.1 100.0,50.0 90.6,60.9 93.3,75.0 79.7,79.7 75.0,93.3 60.9,90.6 50.0,100.0 39.1,90.6 25.0,93.3 20.3,79.7 6.7,75.0 9.4,60.9 0.0,50.0 9.4,39.1 6.7,25.0 20.3,20.3 25.0,6.7 39.1,9.4"/><path d="M32 51l12 12 24-27" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<h1 style="margin:14px 0 4px">Zain Ullah</h1>
-<p style="color:var(--purple);font-weight:700;margin:2px">CEO and Founder · AppNest</p>
-<p class="muted">Software Engineer · Android &amp; Web App Developer</p>
-<p style="max-width:640px;margin:16px auto">I lead AppNest and build simple, fast Android apps. Every app in this store is made by me, and you can download it directly with no account and no ads.</p>
+<div class="avatar" style="margin-top:-84px"><img id="ceoPhoto" src="/assets/ceo.jpg" width="168" height="168" alt="CEO"><svg class="tick" viewBox="0 0 100 100" aria-label="Verified" role="img"><polygon fill="#1d9bf0" points="50.0,0.0 60.9,9.4 75.0,6.7 79.7,20.3 93.3,25.0 90.6,39.1 100.0,50.0 90.6,60.9 93.3,75.0 79.7,79.7 75.0,93.3 60.9,90.6 50.0,100.0 39.1,90.6 25.0,93.3 20.3,79.7 6.7,75.0 9.4,60.9 0.0,50.0 9.4,39.1 6.7,25.0 20.3,20.3 25.0,6.7 39.1,9.4"/><path d="M32 51l12 12 24-27" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<h1 id="ceoName" style="margin:14px 0 4px">Zain Ullah</h1>
+<p id="ceoTitle" style="color:var(--purple);font-weight:700;margin:2px">CEO and Founder · AppNest</p>
+<p id="ceoProfession" class="muted">Software Engineer · Android &amp; Web App Developer</p>
+<p id="ceoIntro" style="max-width:640px;margin:16px auto">I lead AppNest and build simple, fast Android apps. Every app in this store is made by me, and you can download it directly with no account and no ads.</p>
 <p><span class="badge">Android apps</span> <span class="badge">Web apps</span> <span class="badge">Free APK downloads</span> <span class="badge">No ads</span></p>
 <div class="stats" id="ceostats"></div>
-<p><a class="btn" href="mailto:uzain7285@gmail.com">✉ uzain7285@gmail.com</a> <a class="btn ghost" href="https://princezain.pages.dev" target="_blank" rel="noopener">Official Site</a></p>
+<p><a id="ceoEmailBtn" class="btn" href="mailto:uzain7285@gmail.com">✉ uzain7285@gmail.com</a> <a id="officialSiteBtn" class="btn ghost" href="https://princezain.pages.dev" target="_blank" rel="noopener">Official Site</a></p>
 </div></div>
 <div class="card" style="margin-top:20px"><h2>Professional Details</h2>
-<p><b>Role:</b> CEO and Founder, AppNest<br><b>Profession:</b> Software Engineer<br><b>Store:</b> AppNest — free Android APK apps<br><b>Status:</b> Verified developer<br><b>Contact:</b> uzain7285@gmail.com · 03085801356</p></div>
-<h2 class="sec">Apps by Zain Ullah</h2><div class="grid" id="ceoapps"></div>
+<p id="ceoDetails"></p></div>
+<h2 class="sec" id="appsBy">Apps by Zain Ullah</h2><div class="grid" id="ceoapps"></div>
 </section>
 
 <!-- DASHBOARD -->
 <section id="view-dash" hidden>
 <div id="loginBox" class="card" style="max-width:480px;margin:30px auto">
-<div style="text-align:center"><img src="/assets/logo.png" width="64" style="border-radius:16px"><h2>Admin Login</h2><p class="muted">Owner only — AppNest dashboard</p></div>
+<div style="text-align:center"><img id="loginLogo" src="/assets/logo.png" width="64" style="border-radius:16px"><h2>Admin Login</h2><p id="loginSub" class="muted">Owner only — AppNest dashboard</p></div>
 <label>Email<input id="email" placeholder="Admin email" autocomplete="username"></label>
 <label>Password<input id="pass" type="password" autocomplete="current-password"></label>
 <button style="width:100%;justify-content:center" onclick="login()">Login</button>
 <p id="lmsg" class="muted"></p></div>
 
 <div id="adminBox" hidden><div class="dash">
-<aside class="side"><div class="sideprofile"><div class="avatar small"><img src="/assets/ceo.jpg" width="64" height="64" alt="Zain Ullah"><svg class="tick" viewBox="0 0 100 100" aria-label="Verified" role="img"><polygon fill="#1d9bf0" points="50.0,0.0 60.9,9.4 75.0,6.7 79.7,20.3 93.3,25.0 90.6,39.1 100.0,50.0 90.6,60.9 93.3,75.0 79.7,79.7 75.0,93.3 60.9,90.6 50.0,100.0 39.1,90.6 25.0,93.3 20.3,79.7 6.7,75.0 9.4,60.9 0.0,50.0 9.4,39.1 6.7,25.0 20.3,20.3 25.0,6.7 39.1,9.4"/><path d="M32 51l12 12 24-27" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<div class="sidename"><b>Zain Ullah</b><div class="small">CEO &amp; Founder</div></div></div>
+<aside class="side"><div class="sideprofile"><div class="avatar small"><img id="sideCeoPhoto" src="/assets/ceo.jpg" width="64" height="64" alt="CEO"><svg class="tick" viewBox="0 0 100 100" aria-label="Verified" role="img"><polygon fill="#1d9bf0" points="50.0,0.0 60.9,9.4 75.0,6.7 79.7,20.3 93.3,25.0 90.6,39.1 100.0,50.0 90.6,60.9 93.3,75.0 79.7,79.7 75.0,93.3 60.9,90.6 50.0,100.0 39.1,90.6 25.0,93.3 20.3,79.7 6.7,75.0 9.4,60.9 0.0,50.0 9.4,39.1 6.7,25.0 20.3,20.3 25.0,6.7 39.1,9.4"/><path d="M32 51l12 12 24-27" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="sidename"><b id="sideCeoName">Zain Ullah</b><div id="sideCeoRole" class="small">CEO &amp; Founder</div></div></div>
 <button class="active" onclick="dtab('over',this)">Overview</button>
 <button onclick="dtab('add',this)">Add / Edit App</button>
+<button onclick="dtab('store',this)">Store Detail</button>
 <button onclick="dtab('settings',this)">Settings &amp; Login</button>
 <button onclick="go('store')">View Store</button>
 <button onclick="logout()">Sign Out</button></aside>
@@ -180,8 +182,28 @@ canvas{height:auto;display:block}
 
 <div id="d-add" hidden><h2>Add / Edit App</h2><div class="card"><form id="form"></form><p id="fmsg"></p></div></div>
 
+<div id="d-store" hidden><h2>Store Detail</h2><p class="muted">Store ki tamam details yahan se edit karo. Save karte hi store, CEO page aur dashboard par live ho jayengi.</p>
+<div class="card"><h3>Store</h3><div class="storegrid">
+<label>Store Name *<input id="s-storeName" maxlength="60"></label>
+<label>Support Email<input id="s-supportEmail" type="email" maxlength="120"></label>
+<label>Official Site URL<input id="s-officialSite" maxlength="300" placeholder="https://..."></label>
+<label>Announcement (khali = hide)<input id="s-announcement" maxlength="220"></label>
+</div><label>Tagline<textarea id="s-tagline" rows="2" maxlength="300"></textarea></label>
+<label>Footer Text<textarea id="s-footerText" rows="2" maxlength="300"></textarea></label>
+<div class="storegrid"><div><label>Store Logo Upload<input id="s-logoFile" type="file" accept="image/*" onchange="pickImage(this,'logo')"></label><img id="s-logoPreview" class="previewimg" alt="Logo preview"></div>
+<div><label>CEO Photo Upload<input id="s-ceoFile" type="file" accept="image/*" onchange="pickImage(this,'ceoPhoto')"></label><img id="s-ceoPreview" class="previewimg" alt="CEO preview" style="border-radius:50%"></div></div></div>
+<div class="card" style="margin-top:16px"><h3>CEO Details</h3><div class="storegrid">
+<label>CEO Name *<input id="s-ceoName" maxlength="80"></label>
+<label>CEO Title<input id="s-ceoTitle" maxlength="120"></label>
+<label>Profession<input id="s-ceoProfession" maxlength="160"></label>
+<label>CEO Email<input id="s-ceoEmail" type="email" maxlength="120"></label>
+<label>CEO Phone<input id="s-ceoPhone" maxlength="40"></label>
+</div><label>CEO Intro<textarea id="s-ceoIntro" rows="4" maxlength="800"></textarea></label>
+<button onclick="saveStoreDetail()">💾 Save Store Detail</button> <button class="ghost" onclick="fillStoreForm()">Reset / Reload</button>
+<p id="smsg" class="muted"></p></div></div>
+
 <div id="d-settings" hidden><h2>Settings</h2>
-<div class="card"><h3>Store</h3><label>Store name<input value="AppNest" disabled></label><p class="muted">Domain: appnests.pages.dev · Official site: princezain.pages.dev</p></div>
+<div class="card"><h3>Store</h3><p class="muted">Store name, logo aur CEO details <b>Store Detail</b> option se edit karo.<br>Domain: appnests.pages.dev</p></div>
 <div class="card" style="margin-top:16px"><h3>Change login info</h3>
 <label>New email<input id="nemail"></label><label>New password<input id="npass" type="password"></label>
 <button onclick="changeLogin()">Change Login</button><p class="muted small">Purana login band ho jayega.</p></div>
@@ -191,15 +213,15 @@ canvas{height:auto;display:block}
 </section>
 </main>
 
-<footer><img src="/assets/logo.png" width="48" style="border-radius:12px"><br><b style="color:#fff">AppNest</b><br>
-Free Android APK apps · Direct download · No ads<br>
-<span class="small">© AppNest by Zain Ullah · <a href="mailto:uzain7285@gmail.com" style="color:#22d3ee">Contact</a></span></footer>
+<footer><img id="footerLogo" src="/assets/logo.png" width="48" style="border-radius:12px"><br><b id="footerName" style="color:#fff">AppNest</b><br>
+<span id="footerText">Free Android APK apps · Direct download · No ads</span><br>
+<span class="small">© <span id="footerCopy">AppNest by Zain Ullah</span> · <a id="footerContact" href="mailto:uzain7285@gmail.com" style="color:#22d3ee">Contact</a></span></footer>
 
 <div class="lightbox" id="lightbox"><button onclick="closeLb()">✕ Close</button><button style="left:18px;right:auto;top:50%" onclick="stepLb(-1)">‹</button><button style="top:50%" onclick="stepLb(1)">›</button><img id="lbimg"><div id="lbcount" style="position:absolute;bottom:18px;color:#fff"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
-let apps=[],reviews=[],token=localStorage.token||'',editId=null,cat='All',sortBy='downloads',currentView='store',currentAppId=null;
+let apps=[],reviews=[],settings={},pendingImages={},storeFormFilled=false,token=localStorage.token||'',editId=null,cat='All',sortBy='downloads',currentView='store',currentAppId=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stars=r=>'★★★★★'.slice(0,Math.round(r||0))+'☆☆☆☆☆'.slice(0,5-Math.round(r||0));
@@ -209,7 +231,7 @@ if(localStorage.theme=='dark')document.body.classList.add('dark');
 const ROUTES={store:'#store',ceo:'#ceo',dash:'#dashboard'};
 function saveRoute(){try{localStorage.appnestRoute=currentView=='detail'&&currentAppId?'#app/'+currentAppId:(ROUTES[currentView]||'#store')}catch(e){}}
 function go(v,keepScroll=false,syncHash=true){currentView=v;
-if(v!='detail'){currentAppId=null;document.title='AppNest — Free Android APK Apps | Direct Download'}
+if(v!='detail'){currentAppId=null;document.title=(settings.storeName||'AppNest')+' — Free Android APK Apps | Direct Download'}
 let route=v=='detail'&&currentAppId?'#app/'+currentAppId:(ROUTES[v]||'#store');
 if(syncHash&&location.hash!=route)history.pushState(null,'',route);
 saveRoute();
@@ -222,7 +244,47 @@ function applyRoute(r){if(!r)r={view:'store'};
 if(r.view=='detail'){if(apps.some(a=>a.id==r.id)){if(!(currentView=='detail'&&currentAppId==r.id))openApp(r.id,false);else saveRoute()}else go('store',false,false);return}
 if(currentView!=r.view)go(r.view,false,false);else{saveRoute();if(r.view=='dash'&&token)adminLoad();if(r.view=='ceo')renderCeo()}}
 
-async function load(initial=false){try{let d=await(await fetch('/api/apps')).json();apps=d.apps||[];reviews=d.reviews||[]}catch(e){apps=[]}
+const SETF=['storeName','tagline','announcement','supportEmail','footerText','officialSite','ceoName','ceoTitle','ceoProfession','ceoIntro','ceoEmail','ceoPhone'];
+function applySettings(){let x=settings||{};let name=x.storeName||'AppNest',logo=x.logo||'/assets/logo.png',photo=x.ceoPhoto||'/assets/ceo.jpg';
+['brandLogo','heroLogo','coverLogo','loginLogo','footerLogo'].forEach(id=>{if($(id))$(id).src=logo});
+['stripCeoPhoto','ceoPhoto','sideCeoPhoto'].forEach(id=>{if($(id))$(id).src=photo});
+let fav=document.querySelector('link[rel="icon"]');if(fav)fav.href=logo;
+$('brandName').textContent=name;$('heroName').textContent=name;$('coverName').textContent=name;$('footerName').textContent=name;
+if(x.tagline)$('heroTagline').textContent=x.tagline;
+$('announce').hidden=!x.announcement;$('announce').textContent=x.announcement||'';
+let cn=x.ceoName||'Zain Ullah',ct=x.ceoTitle||'CEO and Founder';
+$('stripCeoName').textContent=cn;$('ceoName').textContent=cn;$('sideCeoName').textContent=cn;
+$('stripCeoRole').textContent=ct+' · '+name;$('ceoTitle').textContent=ct+' · '+name;$('sideCeoRole').textContent=ct;
+if(x.ceoProfession)$('ceoProfession').textContent=x.ceoProfession;
+if(x.ceoIntro)$('ceoIntro').textContent=x.ceoIntro;
+let em=x.ceoEmail||x.supportEmail||'uzain7285@gmail.com';
+$('ceoEmailBtn').textContent='✉ '+em;$('ceoEmailBtn').href='mailto:'+em;
+if(x.officialSite)$('officialSiteBtn').href=x.officialSite;
+$('ceoDetails').innerHTML='<b>Role:</b> '+esc(ct)+', '+esc(name)+'<br><b>Profession:</b> '+esc(x.ceoProfession||'Software Engineer')+'<br><b>Store:</b> '+esc(name)+' — free Android APK apps<br><b>Status:</b> Verified developer<br><b>Contact:</b> '+esc(em)+(x.ceoPhone?' · '+esc(x.ceoPhone):'');
+$('appsBy').textContent='Apps by '+cn;
+$('loginSub').textContent='Owner only — '+name+' dashboard';
+if(x.footerText)$('footerText').textContent=x.footerText;
+$('footerCopy').textContent=name+' by '+cn;
+$('footerContact').href='mailto:'+(x.supportEmail||em);
+if(currentView!='detail')document.title=name+' — Free Android APK Apps | Direct Download';
+if(!storeFormFilled)fillStoreForm()}
+function fillStoreForm(){if(!$('s-storeName'))return;storeFormFilled=true;SETF.forEach(k=>{let el=$('s-'+k);if(el&&document.activeElement!=el)el.value=settings[k]||''});
+if(!pendingImages.logo)$('s-logoPreview').src=settings.logo||'/assets/logo.png';
+if(!pendingImages.ceoPhoto)$('s-ceoPreview').src=settings.ceoPhoto||'/assets/ceo.jpg'}
+function pickImage(input,key){let f=input.files&&input.files[0];if(!f)return;if(!f.type.startsWith('image/'))return toast('Sirf image select karo');
+let img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{let max=key=='logo'?256:512,sc=Math.min(1,max/Math.max(img.width,img.height));
+let c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+pendingImages[key]=c.toDataURL('image/png');$(key=='logo'?'s-logoPreview':'s-ceoPreview').src=pendingImages[key];toast('Image ready — Save dabao')};
+img.onerror=()=>toast('Image load nahi hui');img.src=url}
+async function saveStoreDetail(){let o={};SETF.forEach(k=>o[k]=$('s-'+k).value.trim());
+if(!o.storeName||!o.ceoName){$('smsg').textContent='Store Name aur CEO Name required hain.';return}
+Object.assign(o,pendingImages);$('smsg').textContent='Saving...';
+let r=await fetch('/api/settings',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify(o)});
+let d=await r.json().catch(()=>({}));if(!r.ok){$('smsg').textContent='Error: '+(d.error||r.status);return}
+settings=d.settings||o;pendingImages={};storeFormFilled=false;applySettings();$('smsg').textContent='✅ Saved — store par live hai';toast('Store Detail saved ✓')}
+
+async function load(initial=false){try{let d=await(await fetch('/api/apps')).json();apps=d.apps||[];reviews=d.reviews||[];settings=d.settings||settings;applySettings()}catch(e){apps=[]}
 renderChips();renderApps();renderLatest();
 if(initial){let r=routeFromHash();
 if(!location.hash){try{let saved=localStorage.appnestRoute;if(saved){history.replaceState(null,'',saved);r=routeFromHash()}}catch(e){}}
@@ -265,7 +327,7 @@ $('ceoapps').innerHTML=pub.map(appCard).join('')}
 
 function openApp(id,push=true,keepScroll=false){let a=apps.find(x=>x.id==id);if(!a)return;currentAppId=id;
 if(push&&location.hash!='#app/'+id)history.pushState(null,'','#app/'+id);saveRoute();
-document.title=a.name+' APK Download | AppNest';
+document.title=a.name+' APK Download | '+(settings.storeName||'AppNest');
 let rs=reviews.filter(r=>r.appId==id);
 let rel=apps.filter(x=>x.published&&x.id!=id).slice(0,3);
 $('detail').innerHTML=`
@@ -318,7 +380,7 @@ function showLb(){$('lbimg').src=lbList[lbIdx];$('lbcount').textContent=(lbIdx+1
 function stepLb(d){lbIdx=(lbIdx+d+lbList.length)%lbList.length;showLb()}
 function closeLb(){$('lightbox').style.display='none'}
 addEventListener('keydown',e=>{if($('lightbox').style.display=='grid'){if(e.key=='Escape')closeLb();if(e.key=='ArrowRight')stepLb(1);if(e.key=='ArrowLeft')stepLb(-1)}})
-function shareApp(name){let url=location.href;if(navigator.share)navigator.share({title:name+' — AppNest',url});else{navigator.clipboard.writeText(url);toast('Link copied')}}
+function shareApp(name){let url=location.href;if(navigator.share)navigator.share({title:name+' — '+(settings.storeName||'AppNest'),url});else{navigator.clipboard.writeText(url);toast('Link copied')}}
 async function postReview(id){let name=$('rname').value.trim(),text=$('rtext').value.trim();
 if(!name||!text)return toast('Name aur review likho');
 let r=await fetch('/api/reviews',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({appId:id,name,rating:+$('rrate').value,text})});
@@ -333,15 +395,15 @@ const F=[['name','App Name',1],['icon','App Icon URL',1],['screenshots','Preview
 $('form').innerHTML=F.map(f=>`<label>${f[1]} ${f[2]?'<span class="req">* required</span>':'<span class="opt">(optional)</span>'}
 ${f[0]=='description'||f[0]=='whatsNew'?`<textarea name="${f[0]}" rows="3"></textarea>`:`<input name="${f[0]}">`}</label>`).join('')+
 `<button>Save App</button> <button type="button" class="ghost" onclick="editId=null;$('form').reset();toast('Form cleared')">Clear / New</button>`;
-function dtab(id,btn){['over','add','settings'].forEach(x=>$('d-'+x).hidden=x!=id);
-btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function dtab(id,btn){['over','add','store','settings'].forEach(x=>$('d-'+x).hidden=x!=id);
+btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');if(id=='store'&&!storeFormFilled)fillStoreForm()}
 async function login(){let r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:$('email').value,password:$('pass').value})});
 let d=await r.json();if(!r.ok){$('lmsg').textContent=d.error;return}
 token=d.token;localStorage.token=token;toast('Welcome back, Zain Ullah');adminLoad()}
 function logout(){token='';localStorage.removeItem('token');$('adminBox').hidden=true;$('loginBox').hidden=false}
 async function adminLoad(){let r=await fetch('/api/admin',{headers:{authorization:'Bearer '+token}});
 if(!r.ok){$('adminBox').hidden=true;$('loginBox').hidden=false;return}
-let d=await r.json();apps=d.apps;reviews=d.reviews||reviews;
+let d=await r.json();apps=d.apps;reviews=d.reviews||reviews;if(d.settings){settings=d.settings;applySettings()}
 $('loginBox').hidden=true;$('adminBox').hidden=false;
 $('kpis').innerHTML=[['Published Apps',d.apps.filter(a=>a.published).length,'#7f5cff'],['Total Downloads',d.totalDownloads,'#22d3ee'],
 ['Downloads (7 days)',d.weekDownloads,'#f472b6'],['Avg Rating',d.avgRating.toFixed(1)+' ★','#fb923c']]
