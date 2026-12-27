@@ -31,7 +31,6 @@ h2.sec{margin:30px 0 14px;font-size:24px}
 .appcard .top{display:flex;gap:14px;align-items:center}.appcard img.icon{width:72px;height:72px;border-radius:18px;object-fit:cover}
 .muted{color:var(--muted)}.small{font-size:13px}.stars{color:#f59e0b;letter-spacing:2px}
 .latest{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.latest img{width:92px;height:92px;border-radius:22px}
-.ceostrip{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .avatar{position:relative;width:fit-content;margin:auto}.avatar img{border-radius:50%;object-fit:cover;border:5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--purple),var(--cyan)) border-box}
 .tick{position:absolute;background:#1d9bf0;color:#fff;display:grid;place-items:center;font-weight:800;border-radius:38% 62% 42% 58%/58% 42% 62% 38%;box-shadow:0 0 0 3px var(--card)}
 .detailhead{display:flex;gap:22px;flex-wrap:wrap;align-items:center}.detailhead img.icon{width:128px;height:128px;border-radius:30px;object-fit:cover}
@@ -71,7 +70,6 @@ footer{background:var(--navy);color:#c7cdf5;padding:34px 18px;text-align:center}
 <div class="chips" id="chips"></div>
 <h2 class="sec">All Apps <span class="muted small" id="liveCount"></span></h2>
 <div class="grid" id="apps"></div>
-<div id="ceostrip" style="margin-top:30px"></div>
 </section>
 
 <!-- APP DETAIL -->
@@ -153,7 +151,7 @@ if(localStorage.theme=='dark')document.body.classList.add('dark');
 function go(v){['store','ceo','dash','detail'].forEach(x=>$('view-'+x).hidden=x!=v);['store','ceo','dash'].forEach(x=>$('nav-'+x).classList.toggle('active',x==v||(v=='detail'&&x=='store')));scrollTo(0,0);if(v=='dash'&&token)adminLoad();if(v=='ceo')renderCeo()}
 
 async function load(){try{let d=await(await fetch('/api/apps')).json();apps=d.apps||[];reviews=d.reviews||[]}catch(e){apps=[]}
-renderChips();renderApps();renderLatest();renderCeoStrip();
+renderChips();renderApps();renderLatest();
 let h=location.hash.match(/#app\/(.+)/);if(h&&apps.length)openApp(decodeURIComponent(h[1]),false)}
 function cats(){return['All',...new Set(apps.filter(a=>a.published).map(a=>a.category).filter(Boolean))]}
 function renderChips(){$('chips').innerHTML=cats().map(c=>`<button class="chip ${c==cat?'active':''}" onclick="cat='${esc(c)}';renderChips();renderApps()">${esc(c)}</button>`).join('')+
@@ -176,10 +174,6 @@ $('latest').innerHTML=`<h2 class="sec">Latest Release</h2><div class="card lates
 <div style="flex:1;min-width:220px"><span class="badge">LATEST</span><h3 style="margin:6px 0">${esc(a.name)} v${esc(a.version)}</h3>
 <p class="muted">${esc(a.short||a.description)}</p></div>
 <button onclick="openApp('${a.id}')">View</button><a class="btn" href="/api/download/${a.id}">⬇ Download APK ${esc(a.size||'')}</a></div>`}
-function renderCeoStrip(){$('ceostrip').innerHTML=`<div class="card ceostrip">
-<div class="avatar" style="margin:0"><img src="/assets/ceo.jpg" width="76" height="76"><span class="tick" style="width:22px;height:22px;right:2px;bottom:2px;font-size:11px">✓</span></div>
-<div style="flex:1;min-width:200px"><b>Meet our CEO — Zain Ullah</b><div class="muted">CEO and Founder of AppNest. Every app here is made and verified by me.</div></div>
-<button onclick="go('ceo')">CEO Profile</button></div>`}
 function renderCeo(){let pub=apps.filter(a=>a.published);
 $('ceostats').innerHTML=[[pub.length,'Apps'],[pub.reduce((n,a)=>n+(a.downloads||0),0),'Downloads'],
 [(reviews.length?reviews.reduce((n,r)=>n+r.rating,0)/reviews.length:0).toFixed(1),'Avg Rating'],[cats().length-1,'Categories']]
