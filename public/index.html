@@ -6,9 +6,10 @@
 <meta name="keywords" content="AppNest, download APK, Android apps, free Android apps, direct APK download, safe APK">
 <link rel="canonical" href="https://appnests.pages.dev/">
 <meta property="og:title" content="AppNest — Free Android APK Apps"><meta property="og:description" content="Direct APK downloads, no account, no ads."><meta property="og:image" content="https://appnests.pages.dev/assets/logo.png"><meta property="og:url" content="https://appnests.pages.dev/">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AppNest — Free Android APK Apps"><meta name="twitter:description" content="Direct APK downloads, no account, no ads."><meta name="twitter:image" content="https://appnests.pages.dev/assets/logo.png"><meta name="theme-color" content="#0a0f1f"><meta name="robots" content="index,follow">
 <link rel="icon" href="/assets/logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AppNest","url":"https://appnests.pages.dev/","potentialAction":{"@type":"SearchAction","target":"https://appnests.pages.dev/?q={query}","query-input":"required name=query"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AppNest","url":"https://appnests.pages.dev/","logo":"https://appnests.pages.dev/assets/logo.png","founder":{"@type":"Person","name":"Zain Ullah","jobTitle":"CEO and Founder"}}</script>
 <style>
 :root{--navy:#0a0f1f;--purple:#7f5cff;--purple2:#5b3fe0;--cyan:#22d3ee;--bg:#f4f5fb;--card:#fff;--text:#0a0f1f;--muted:#556070;--border:#e6e8f2}
 body.dark{--bg:#0a0f1f;--card:#141c3d;--text:#eef1ff;--muted:#aab3d6;--border:#26305e}
@@ -22,7 +23,7 @@ header nav{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wr
 .wrap{max-width:1120px;margin:auto;padding:22px 18px 60px}
 .hero{background:radial-gradient(600px 300px at 80% 0%,rgba(34,211,238,.35),transparent),linear-gradient(135deg,#0a0f1f,#1b1450);color:#fff;border-radius:26px;padding:44px 28px;text-align:center}
 .hero h1{font-size:clamp(32px,6vw,54px);margin:8px 0}.hero p{color:#c7cdf5;max-width:640px;margin:10px auto 22px}
-.search{max-width:620px;margin:auto;display:flex;background:#fff;border-radius:999px;padding:6px}.search input{flex:1;border:0;outline:0;padding:10px 16px;font-size:16px;border-radius:999px;color:#111}
+.search{max-width:620px;margin:auto;display:flex;align-items:center;background:#fff;border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.25)}.search input{flex:1;min-width:0;width:auto;border:0!important;outline:0;padding:12px 18px;font-size:16px;border-radius:999px;color:#111!important;background:transparent!important;margin:0!important}.search input::placeholder{color:#6b7280}.search button{flex:none;background:linear-gradient(135deg,#6f4cff,#4f37d6);color:#fff;border:0;border-radius:999px;padding:12px 28px;font-weight:700;cursor:pointer}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}.chip{padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--border);cursor:pointer;color:var(--text)}.chip.active{background:var(--purple);color:#fff}
 h2.sec{margin:30px 0 14px;font-size:24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
@@ -32,8 +33,10 @@ h2.sec{margin:30px 0 14px;font-size:24px}
 .muted{color:var(--muted)}.small{font-size:13px}.stars{color:#f59e0b;letter-spacing:2px}
 .latest{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.latest img{width:92px;height:92px;border-radius:22px}
 .avatar{position:relative;width:fit-content;margin:auto;line-height:0}.avatar img{display:block;border-radius:50%;object-fit:cover;border:6px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--purple),var(--cyan)) border-box;box-shadow:0 0 0 4px var(--card),0 18px 38px rgba(10,15,31,.28)}
-.tick{position:absolute;width:30px;height:30px;right:9px;bottom:9px;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 2px 4px rgba(10,15,31,.35));pointer-events:none}
-.avatar.small .tick{width:22px;height:22px;right:2px;bottom:2px}
+.tick{position:absolute;width:30px;height:30px;right:14px;bottom:14px;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 2px 4px rgba(10,15,31,.35));pointer-events:none}
+.avatar.small .tick{width:22px;height:22px;right:4px;bottom:4px}
+.ceostrip{display:flex;gap:16px;align-items:center;margin-top:20px;cursor:pointer}.ceostrip .avatar{margin:0;flex:none}.ceostrip img{width:62px;height:62px}.ceostrip .tick{width:18px;height:18px;right:1px;bottom:1px}
+@media(max-width:640px){header{padding:10px 14px}header nav{order:3;width:100%;margin-left:0;flex-wrap:nowrap}header nav button{flex:1;padding:10px 6px;white-space:nowrap}header nav button.ghost{flex:0 0 48px}.wrap{padding:16px 12px 48px}.hero{padding:32px 16px}.search button{padding:10px 14px}.detailhead img.icon{width:96px;height:96px}.ceostrip{flex-wrap:wrap}}
 .detailhead{display:flex;gap:22px;flex-wrap:wrap;align-items:center}.detailhead img.icon{width:128px;height:128px;border-radius:30px;object-fit:cover}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:20px 0}.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;text-align:center}.stat b{font-size:19px;display:block}
 .gallery{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory}.gallery img{height:380px;max-width:85vw;border-radius:20px;cursor:zoom-in;scroll-snap-align:start;border:1px solid var(--border);object-fit:cover}
@@ -67,6 +70,7 @@ footer{background:var(--navy);color:#c7cdf5;padding:34px 18px;text-align:center}
 <h1>AppNest</h1><p>Free Android APK apps by Zain Ullah. Direct download — no account, no ads, verified by owner.</p>
 <div class="search"><input id="q" placeholder="Search apps..." oninput="renderApps()"><button onclick="renderApps()">Search</button></div></div>
 
+<div class="card ceostrip" onclick="go('ceo')" role="button" aria-label="Meet the CEO"><div class="avatar"><img src="/assets/ceo.jpg" alt="Zain Ullah"><svg class="tick" viewBox="0 0 100 100" aria-label="Verified" role="img"><polygon fill="#1d9bf0" points="50.0,0.0 60.9,9.4 75.0,6.7 79.7,20.3 93.3,25.0 90.6,39.1 100.0,50.0 90.6,60.9 93.3,75.0 79.7,79.7 75.0,93.3 60.9,90.6 50.0,100.0 39.1,90.6 25.0,93.3 20.3,79.7 6.7,75.0 9.4,60.9 0.0,50.0 9.4,39.1 6.7,25.0 20.3,20.3 25.0,6.7 39.1,9.4"/><path d="M32 51l12 12 24-27" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="flex:1;min-width:180px"><span class="badge">MEET OUR CEO</span><h3 style="margin:6px 0 2px">Zain Ullah</h3><p class="muted" style="margin:0">CEO and Founder · AppNest</p></div><button>View Profile</button></div>
 <div id="latest"></div>
 <div class="chips" id="chips"></div>
 <h2 class="sec">All Apps <span class="muted small" id="liveCount"></span></h2>
@@ -116,7 +120,7 @@ footer{background:var(--navy);color:#c7cdf5;padding:34px 18px;text-align:center}
 <div>
 <div id="d-over"><h2>Dashboard <span class="badge">● Live database</span></h2>
 <div class="kpis" id="kpis"></div>
-<h3>Downloads by app</h3><canvas id="chart" width="900" height="260"></canvas>
+<h3>Downloads — last 7 days</h3><canvas id="lineChart" width="900" height="260"></canvas><div id="lineLegend" class="small" style="margin:8px 0"></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px"><div><h3>Share of downloads</h3><canvas id="donut" width="420" height="260"></canvas></div><div><h3>Downloads by app</h3><canvas id="chart" width="420" height="260"></canvas></div></div>
 <h3>Rating breakdown</h3><div id="ratingBreak" class="card"></div>
 <h3>Your Apps</h3><div class="card" style="overflow-x:auto"><table id="alist"></table></div>
 <h3>Recent reviews</h3><div id="drevs" class="card"></div></div>
@@ -138,7 +142,7 @@ footer{background:var(--navy);color:#c7cdf5;padding:34px 18px;text-align:center}
 Free Android APK apps · Direct download · No ads<br>
 <span class="small">© AppNest by Zain Ullah · <a href="mailto:uzain7285@gmail.com" style="color:#22d3ee">Contact</a></span></footer>
 
-<div class="lightbox" id="lightbox" onclick="this.style.display='none'"><button>✕ Close</button><img id="lbimg"></div>
+<div class="lightbox" id="lightbox"><button onclick="closeLb()">✕ Close</button><button style="left:18px;right:auto;top:50%" onclick="stepLb(-1)">‹</button><button style="top:50%" onclick="stepLb(1)">›</button><img id="lbimg"><div id="lbcount" style="position:absolute;bottom:18px;color:#fff"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -159,7 +163,7 @@ function renderChips(){$('chips').innerHTML=cats().map(c=>`<button class="chip $
 `<select style="width:auto;margin:0 0 0 auto" onchange="sortBy=this.value;renderApps()"><option value="downloads">Most downloaded</option><option value="rating">Top rated</option><option value="name">Name A–Z</option></select>`}
 function appCard(a){return`<article class="card appcard" onclick="openApp('${a.id}')">
 <div class="top"><img class="icon" src="${esc(a.icon)}" alt="${esc(a.name)} icon"><div><h3 style="margin:0">${esc(a.name)}</h3>
-<div class="stars">${stars(a.rating)} <span class="muted small">${(a.rating||0).toFixed(1)}</span></div>
+<div class="stars">${stars(a.rating)} <span class="muted small">${a.rating?(a.rating).toFixed(1):'New'}</span></div>
 <div class="muted small">${esc(a.developer)} · v${esc(a.version)}</div></div></div>
 <p class="muted">${esc(a.short||a.description)}</p>
 <p class="small">⬇ ${a.downloads||0} downloads · ${esc(a.size||'')} ${a.category?'· '+esc(a.category):''}</p>
@@ -170,7 +174,7 @@ let list=apps.filter(a=>a.published&&(cat=='All'||a.category==cat)&&(a.name+' '+
 list.sort((a,b)=>sortBy=='name'?a.name.localeCompare(b.name):sortBy=='rating'?(b.rating||0)-(a.rating||0):(b.downloads||0)-(a.downloads||0));
 $('apps').innerHTML=list.map(appCard).join('')||'<div class="card">No apps found.</div>';
 $('liveCount').textContent='· '+list.length+' apps · live'}
-function renderLatest(){let a=apps.filter(x=>x.published)[0];if(!a)return;
+function renderLatest(){let a=apps.filter(x=>x.published).sort((x,y)=>new Date(y.updated||0)-new Date(x.updated||0))[0];if(!a)return;
 $('latest').innerHTML=`<h2 class="sec">Latest Release</h2><div class="card latest"><img src="${esc(a.icon)}">
 <div style="flex:1;min-width:220px"><span class="badge">LATEST</span><h3 style="margin:6px 0">${esc(a.name)} v${esc(a.version)}</h3>
 <p class="muted">${esc(a.short||a.description)}</p></div>
@@ -190,7 +194,7 @@ $('detail').innerHTML=`
 <div class="card"><div class="detailhead"><img class="icon" src="${esc(a.icon)}" alt="${esc(a.name)}">
 <div style="flex:1;min-width:240px"><span class="badge">${esc(a.category||'App')}</span>
 <h1 style="margin:8px 0 4px">${esc(a.name)}</h1>
-<div class="stars" style="font-size:20px">${stars(a.rating)} <span class="muted small">${(a.rating||0).toFixed(1)} · ${rs.length} reviews</span></div>
+<div class="stars" style="font-size:20px">${stars(a.rating)} <span class="muted small">${a.rating?(a.rating).toFixed(1):'New'} · ${rs.length} reviews</span></div>
 <p class="muted">by <b>${esc(a.developer)}</b> · Verified by owner ✓</p>
 <p><a class="btn" style="font-size:17px;padding:14px 28px" href="/api/download/${a.id}">⬇ Download APK ${esc(a.size||'')}</a>
 <button class="ghost" onclick="shareApp('${esc(a.name)}')">Share</button></p>
@@ -203,7 +207,7 @@ $('detail').innerHTML=`
 <div class="stat"><b>${esc(a.updated||'—')}</b>Updated</div></div></div>
 
 <h2 class="sec">Preview Pictures</h2>
-<div class="gallery">${(a.screenshots||[]).map(s=>`<img src="${esc(s)}" alt="${esc(a.name)} preview" onclick="lb('${esc(s)}')">`).join('')||'<p class="muted">No previews</p>'}</div>
+<div class="gallery">${(a.screenshots||[]).map(s=>`<img src="${esc(s)}" alt="${esc(a.name)} preview" onclick="lb('${esc(s)}',${JSON.stringify(a.screenshots)})">`).join('')||'<p class="muted">No previews</p>'}</div>
 
 <div class="card"><h2>About this app</h2><p style="line-height:1.7">${esc(a.description)}</p>
 ${a.whatsNew?`<h3>What's New</h3><p>${esc(a.whatsNew)}</p>`:''}
@@ -218,7 +222,7 @@ Verified by owner ✓</p>
 
 <div class="card" style="margin-top:20px"><h2>Reviews &amp; Ratings</h2>
 <div style="display:flex;gap:26px;flex-wrap:wrap;align-items:center">
-<div style="text-align:center"><div style="font-size:52px;font-weight:800">${(a.rating||0).toFixed(1)}</div><div class="stars">${stars(a.rating)}</div><div class="muted small">${rs.length} reviews</div></div>
+<div style="text-align:center"><div style="font-size:52px;font-weight:800">${a.rating?(a.rating).toFixed(1):'New'}</div><div class="stars">${stars(a.rating)}</div><div class="muted small">${rs.length} reviews</div></div>
 <div style="flex:1;min-width:220px">${[5,4,3,2,1].map(n=>{let c=rs.filter(r=>r.rating==n).length;let p=rs.length?c/rs.length*100:0;
 return`<div style="display:flex;gap:10px;align-items:center;margin:5px 0"><span>${n}★</span><div class="bar" style="flex:1"><i style="width:${p}%"></i></div><span class="muted small">${c}</span></div>`}).join('')}</div></div>
 <div id="revs">${rs.map(r=>`<div class="review"><span class="stars">${stars(r.rating)}</span> <b>${esc(r.name)}</b>
@@ -231,7 +235,11 @@ return`<div style="display:flex;gap:10px;align-items:center;margin:5px 0"><span>
 
 ${rel.length?`<h2 class="sec">More Apps</h2><div class="grid">${rel.map(appCard).join('')}</div>`:''}`;
 go('detail')}
-function lb(src){$('lbimg').src=src;$('lightbox').style.display='grid'}
+let lbList=[],lbIdx=0;function lb(src,list){lbList=list||[src];lbIdx=Math.max(0,lbList.indexOf(src));showLb()}
+function showLb(){$('lbimg').src=lbList[lbIdx];$('lbcount').textContent=(lbIdx+1)+' / '+lbList.length;$('lightbox').style.display='grid'}
+function stepLb(d){lbIdx=(lbIdx+d+lbList.length)%lbList.length;showLb()}
+function closeLb(){$('lightbox').style.display='none'}
+addEventListener('keydown',e=>{if($('lightbox').style.display=='grid'){if(e.key=='Escape')closeLb();if(e.key=='ArrowRight')stepLb(1);if(e.key=='ArrowLeft')stepLb(-1)}})
 function shareApp(name){let url=location.href;if(navigator.share)navigator.share({title:name+' — AppNest',url});else{navigator.clipboard.writeText(url);toast('Link copied')}}
 async function postReview(id){let name=$('rname').value.trim(),text=$('rtext').value.trim();
 if(!name||!text)return toast('Name aur review likho');
@@ -260,16 +268,35 @@ $('loginBox').hidden=true;$('adminBox').hidden=false;
 $('kpis').innerHTML=[['Published Apps',d.apps.filter(a=>a.published).length,'#7f5cff'],['Total Downloads',d.totalDownloads,'#22d3ee'],
 ['Downloads (7 days)',d.weekDownloads,'#f472b6'],['Avg Rating',d.avgRating.toFixed(1)+' ★','#fb923c']]
 .map(k=>`<div class="card kpi"><span class="muted">${k[0]}</span><br><b style="color:${k[2]}">${k[1]}</b></div>`).join('');
-let c=$('chart').getContext('2d');c.clearRect(0,0,900,260);
+let cols=['#7f5cff','#22d3ee','#f472b6','#fb923c','#34d399'];
+let ev=d.events||[],days=[...Array(7)].map((_,i)=>{let t=new Date();t.setHours(0,0,0,0);return t.getTime()-(6-i)*864e5});
+let series=d.apps.map(a=>days.map(day=>ev.filter(e=>e.appId==a.id&&e.at>=day&&e.at<day+864e5).length));
+let lc=$('lineChart').getContext('2d');lc.clearRect(0,0,900,260);
+let lm=Math.max(1,...series.flat());
+lc.strokeStyle=getComputedStyle(document.body).getPropertyValue('--border');lc.beginPath();lc.moveTo(50,20);lc.lineTo(50,220);lc.lineTo(870,220);lc.stroke();
+series.forEach((pts,i)=>{lc.strokeStyle=cols[i%5];lc.lineWidth=3;lc.beginPath();
+pts.forEach((v,j)=>{let x=70+j*130,y=220-180*v/lm;j?lc.lineTo(x,y):lc.moveTo(x,y)});lc.stroke();
+pts.forEach((v,j)=>{lc.fillStyle=cols[i%5];lc.beginPath();lc.arc(70+j*130,220-180*v/lm,5,0,7);lc.fill()})});
+lc.fillStyle=getComputedStyle(document.body).getPropertyValue('--muted');lc.font='13px Poppins';
+days.forEach((day,j)=>lc.fillText(new Date(day).toLocaleDateString('en',{weekday:'short'}),55+j*130,245));
+$('lineLegend').innerHTML=d.apps.map((a,i)=>`<span style="color:${cols[i%5]}">●</span> ${esc(a.name)}`).join(' &nbsp; ');
+let dc=$('donut').getContext('2d');dc.clearRect(0,0,420,260);
+let tot=Math.max(1,d.totalDownloads),ang=-Math.PI/2;
+d.apps.forEach((a,i)=>{let sweep=(a.downloads||0)/tot*2*Math.PI;if(sweep){dc.fillStyle=cols[i%5];dc.beginPath();dc.moveTo(130,130);dc.arc(130,130,95,ang,ang+sweep);dc.fill();ang+=sweep}});
+dc.globalCompositeOperation='destination-out';dc.beginPath();dc.arc(130,130,55,0,7);dc.fill();dc.globalCompositeOperation='source-over';
+dc.font='14px Poppins';d.apps.forEach((a,i)=>{dc.fillStyle=cols[i%5];dc.fillRect(250,60+i*36,14,14);
+dc.fillStyle=getComputedStyle(document.body).getPropertyValue('--text');
+dc.fillText(a.name+' '+Math.round((a.downloads||0)/tot*100)+'%',272,72+i*36)});
+let c=$('chart').getContext('2d');c.clearRect(0,0,420,260);
 let m=Math.max(1,...d.apps.map(a=>a.downloads||0));
-d.apps.forEach((a,i)=>{let h=180*(a.downloads||0)/m;c.fillStyle=['#7f5cff','#22d3ee','#f472b6','#fb923c','#34d399'][i%5];
-c.fillRect(50+i*170,220-h,100,h);c.fillStyle=getComputedStyle(document.body).getPropertyValue('--text');
-c.font='15px Poppins';c.fillText(a.name,50+i*170,245);c.fillText(a.downloads||0,50+i*170,210-h)});
+d.apps.forEach((a,i)=>{let h=180*(a.downloads||0)/m;c.fillStyle=cols[i%5];
+c.fillRect(30+i*130,220-h,80,h);c.fillStyle=getComputedStyle(document.body).getPropertyValue('--text');
+c.font='14px Poppins';c.fillText(a.name,30+i*130,245);c.fillText(a.downloads||0,30+i*130,210-h)});
 $('ratingBreak').innerHTML=[5,4,3,2,1].map(n=>{let cnt=reviews.filter(r=>r.rating==n).length;let p=reviews.length?cnt/reviews.length*100:0;
 return`<div style="display:flex;gap:10px;align-items:center;margin:6px 0"><span>${n}★</span><div class="bar" style="flex:1"><i style="width:${p}%"></i></div><span class="muted">${cnt}</span></div>`}).join('');
 $('alist').innerHTML='<tr><th>App</th><th>Version</th><th>Downloads</th><th>Rating</th><th>Status</th><th>Actions</th></tr>'+
 d.apps.map(a=>`<tr><td><img src="${esc(a.icon)}" width="38" style="border-radius:10px;vertical-align:middle"> <b>${esc(a.name)}</b></td>
-<td>v${esc(a.version)}</td><td>${a.downloads||0}</td><td>${(a.rating||0).toFixed(1)} ★</td>
+<td>v${esc(a.version)}</td><td>${a.downloads||0}</td><td>${a.rating?(a.rating).toFixed(1):'New'} ★</td>
 <td>${a.published?'<span class="badge">Published</span>':'<span class="badge">Hidden</span>'}</td>
 <td><button class="ghost" onclick="openApp('${a.id}')">View</button>
 <button class="ghost" onclick="editApp('${a.id}')">Edit</button>
