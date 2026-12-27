@@ -18,7 +18,7 @@ a{color:var(--purple)}button,.btn{background:linear-gradient(135deg,var(--purple
 button.ghost,.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--border)}button.danger{background:#e11d48}
 header{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;color:#fff;text-decoration:none}header .brand img{width:44px;height:44px;border-radius:12px}
-header nav{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}header nav button{background:transparent;color:#dbe2ff}header nav button.active{background:var(--purple);color:#fff}
+header nav{margin-left:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap}header nav button{background:transparent;color:#dbe2ff;justify-content:center;padding:8px 16px;min-height:40px;font-weight:500;font-size:15px}header nav button.active{background:var(--purple2);color:#fff;font-weight:600}header nav button.themebtn{width:44px;height:44px;min-height:44px;padding:0;flex:none;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);color:#fff}header nav button.themebtn svg{width:20px;height:20px;display:block}
 .strip{height:6px;background:linear-gradient(90deg,var(--purple),var(--cyan))}
 .wrap{max-width:1120px;margin:auto;padding:22px 18px 60px}
 .hero{background:radial-gradient(600px 300px at 80% 0%,rgba(34,211,238,.35),transparent),linear-gradient(135deg,#0a0f1f,#1b1450);color:#fff;border-radius:26px;padding:44px 28px;text-align:center}
@@ -35,8 +35,8 @@ h2.sec{margin:30px 0 14px;font-size:24px}
 .avatar{position:relative;width:fit-content;margin:auto;line-height:0}.avatar img{display:block;border-radius:50%;object-fit:cover;border:6px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--purple),var(--cyan)) border-box;box-shadow:0 0 0 4px var(--card),0 18px 38px rgba(10,15,31,.28)}
 .tick{position:absolute;width:30px;height:30px;right:14px;bottom:14px;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 2px 4px rgba(10,15,31,.35));pointer-events:none}
 .avatar.small .tick{width:22px;height:22px;right:4px;bottom:4px}
-.ceostrip{display:flex;gap:16px;align-items:center;margin-top:20px;cursor:pointer}.ceostrip .avatar{margin:0;flex:none}.ceostrip img{width:62px;height:62px}.ceostrip .tick{width:18px;height:18px;right:1px;bottom:1px}
-@media(max-width:640px){header{padding:10px 14px}header nav{order:3;width:100%;margin-left:0;flex-wrap:nowrap}header nav button{flex:1;padding:10px 6px;white-space:nowrap}header nav button.ghost{flex:0 0 48px}.wrap{padding:16px 12px 48px}.hero{padding:32px 16px}.search button{padding:10px 14px}.detailhead img.icon{width:96px;height:96px}.ceostrip{flex-wrap:wrap}}
+.ceostrip{display:flex;gap:16px;align-items:center;margin-top:20px;cursor:pointer}.ceostrip .avatar{margin:0;flex:none}.ceostrip img{width:62px;height:62px;border-width:2.5px;box-shadow:0 0 0 2px var(--card),0 6px 16px rgba(10,15,31,.18)}.ceostrip .tick{width:18px;height:18px;right:0;bottom:0}
+@media(max-width:640px){header{padding:10px 14px}header nav{order:3;width:100%;margin-left:0;flex-wrap:nowrap;gap:2px}header nav button{flex:none;padding:8px 13px;white-space:nowrap;font-size:14.5px}header nav button.themebtn{margin-left:auto;width:42px;height:42px;min-height:42px}.wrap{padding:16px 12px 48px}.hero{padding:32px 16px}.search button{padding:10px 14px}.detailhead img.icon{width:96px;height:96px}.ceostrip{flex-wrap:wrap}}
 .detailhead{display:flex;gap:22px;flex-wrap:wrap;align-items:center}.detailhead img.icon{width:128px;height:128px;border-radius:30px;object-fit:cover}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:20px 0}.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;text-align:center}.stat b{font-size:19px;display:block}
 .gallery{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory}.gallery img{height:380px;max-width:85vw;border-radius:20px;cursor:zoom-in;scroll-snap-align:start;border:1px solid var(--border);object-fit:cover}
@@ -60,7 +60,7 @@ footer{background:var(--navy);color:#c7cdf5;padding:34px 18px;text-align:center}
 <button id="nav-store" class="active" onclick="go('store')">Store</button>
 <button id="nav-ceo" onclick="go('ceo')">CEO</button>
 <button id="nav-dash" onclick="go('dash')">Dashboard</button>
-<button class="ghost" onclick="toggleTheme()" aria-label="Theme">◐</button>
+<button class="themebtn" onclick="toggleTheme()" aria-label="Theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </nav></header><div class="strip"></div>
 
 <main class="wrap">
