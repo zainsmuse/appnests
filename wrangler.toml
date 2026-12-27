@@ -1,3 +1,12 @@
-name="appnests"
-pages_build_output_dir="public"
-compatibility_date="2026-12-27"
+name = "appnests"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-27"
+
+[[kv_namespaces]]
+binding = "APPNESTS_KV"
+id = "e46a6310c4334d1fa849ad58eda0530c"
+
+
+
+
+
