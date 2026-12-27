@@ -206,12 +206,27 @@ const stars=r=>'★★★★★'.slice(0,Math.round(r||0))+'☆☆☆☆☆'.sli
 function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
 function toggleTheme(){document.body.classList.toggle('dark');localStorage.theme=document.body.classList.contains('dark')?'dark':'light'}
 if(localStorage.theme=='dark')document.body.classList.add('dark');
-function go(v,keepScroll=false){currentView=v;if(v!='detail'){currentAppId=null;if(location.hash.startsWith('#app/'))history.replaceState(null,'',location.pathname+location.search);document.title='AppNest — Free Android APK Apps | Direct Download'}
+const ROUTES={store:'#store',ceo:'#ceo',dash:'#dashboard'};
+function saveRoute(){try{localStorage.appnestRoute=currentView=='detail'&&currentAppId?'#app/'+currentAppId:(ROUTES[currentView]||'#store')}catch(e){}}
+function go(v,keepScroll=false,syncHash=true){currentView=v;
+if(v!='detail'){currentAppId=null;document.title='AppNest — Free Android APK Apps | Direct Download'}
+let route=v=='detail'&&currentAppId?'#app/'+currentAppId:(ROUTES[v]||'#store');
+if(syncHash&&location.hash!=route)history.pushState(null,'',route);
+saveRoute();
 ['store','ceo','dash','detail'].forEach(x=>$('view-'+x).hidden=x!=v);['store','ceo','dash'].forEach(x=>$('nav-'+x).classList.toggle('active',x==v||(v=='detail'&&x=='store')));if(!keepScroll)scrollTo(0,0);if(v=='dash'&&token)adminLoad();if(v=='ceo')renderCeo()}
+function routeFromHash(){let h=location.hash||'';
+let m=h.match(/^#app\/(.+)$/);if(m)return{view:'detail',id:decodeURIComponent(m[1])};
+if(h=='#ceo')return{view:'ceo'};if(h=='#dashboard'||h=='#dash')return{view:'dash'};
+if(h=='#store'||h=='#'||h=='')return{view:'store'};return null}
+function applyRoute(r){if(!r)r={view:'store'};
+if(r.view=='detail'){if(apps.some(a=>a.id==r.id)){if(!(currentView=='detail'&&currentAppId==r.id))openApp(r.id,false);else saveRoute()}else go('store',false,false);return}
+if(currentView!=r.view)go(r.view,false,false);else{saveRoute();if(r.view=='dash'&&token)adminLoad();if(r.view=='ceo')renderCeo()}}
 
 async function load(initial=false){try{let d=await(await fetch('/api/apps')).json();apps=d.apps||[];reviews=d.reviews||[]}catch(e){apps=[]}
 renderChips();renderApps();renderLatest();
-if(initial){let h=location.hash.match(/#app\/(.+)/);if(h&&apps.length)openApp(decodeURIComponent(h[1]),false);return}
+if(initial){let r=routeFromHash();
+if(!location.hash){try{let saved=localStorage.appnestRoute;if(saved){history.replaceState(null,'',saved);r=routeFromHash()}}catch(e){}}
+applyRoute(r);return}
 // Live refresh: update data in place, NEVER navigate away from the current view.
 // (Previously every refresh re-read #app/<id> from the hash and reopened that app,
 //  e.g. NetPulse, while the user was working in Dashboard/CEO/Store.)
@@ -249,7 +264,7 @@ $('ceostats').innerHTML=[[pub.length,'Apps'],[pub.reduce((n,a)=>n+(a.downloads||
 $('ceoapps').innerHTML=pub.map(appCard).join('')}
 
 function openApp(id,push=true,keepScroll=false){let a=apps.find(x=>x.id==id);if(!a)return;currentAppId=id;
-if(push)location.hash='app/'+id;
+if(push&&location.hash!='#app/'+id)history.pushState(null,'','#app/'+id);saveRoute();
 document.title=a.name+' APK Download | AppNest';
 let rs=reviews.filter(r=>r.appId==id);
 let rel=apps.filter(x=>x.published&&x.id!=id).slice(0,3);
@@ -390,9 +405,8 @@ headers:{'content-type':'application/json',authorization:'Bearer '+token},
 body:JSON.stringify({email:$('nemail').value,password:$('npass').value})});
 toast(r.ok?'Login changed — dobara login karo':'Error');if(r.ok)logout()}
 
-addEventListener('hashchange',()=>{let h=location.hash.match(/#app\/(.+)/);
-if(h){let id=decodeURIComponent(h[1]);if(!(currentView=='detail'&&currentAppId==id))openApp(id,false)}
-else if(currentView=='detail')go('store')});
+addEventListener('hashchange',()=>applyRoute(routeFromHash()));
+addEventListener('popstate',()=>applyRoute(routeFromHash()));
 load(true);setInterval(()=>{if(currentView=='store'||currentView=='detail'||currentView=='ceo')load()},15000);
 setInterval(()=>{if(!$('view-dash').hidden&&token)adminLoad()},10000);
 </script></body></html>
