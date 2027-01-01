@@ -236,7 +236,7 @@ canvas{height:auto;display:block}
 <div class="toast" id="toast"></div>
 
 <script>
-let apps=[],reviews=[],settings={},pendingImages={},storeFormFilled=false,token=localStorage.token||'',editId=null,cat='All',sortBy='downloads',currentView='store',currentAppId=null;
+let apps=[],reviews=[],settings={},pendingImages={},storeFormFilled=false,token=localStorage.token||'',editId=null,cat='All',sortBy='newest',currentView='store',currentAppId=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stars=r=>'★★★★★'.slice(0,Math.round(r||0))+'☆☆☆☆☆'.slice(0,5-Math.round(r||0));
@@ -322,24 +322,24 @@ else if(currentView=='detail'&&currentAppId){
 }}
 function cats(){return['All',...new Set(apps.filter(a=>a.published).map(a=>a.category).filter(Boolean))]}
 function renderChips(){$('chips').innerHTML=cats().map(c=>`<button class="chip ${c==cat?'active':''}" onclick="cat='${esc(c)}';renderChips();renderApps()">${esc(c)}</button>`).join('')+
-`<select style="width:auto;margin:0 0 0 auto" onchange="sortBy=this.value;renderApps()"><option value="downloads">Most downloaded</option><option value="rating">Top rated</option><option value="name">Name A–Z</option></select>`}
+`<select style="width:auto;margin:0 0 0 auto" onchange="sortBy=this.value;renderApps()"><option value="newest">Newest first</option><option value="downloads">Most downloaded</option><option value="rating">Top rated</option><option value="name">Name A–Z</option></select>`}
 function appCard(a){return`<article class="card appcard" onclick="openApp('${a.id}')">
 <div class="top"><img class="icon" src="${esc(a.icon)}" alt="${esc(a.name)} icon"><div><h3 style="margin:0">${esc(a.name)}</h3>
 <div class="stars">${stars(a.rating)} <span class="muted small">${a.rating?(a.rating).toFixed(1):'New'}</span></div>
 <div class="muted small">${esc(a.developer)} · v${esc(a.version)}</div></div></div>
-<p class="muted">${esc(a.short||a.description)}</p>
 <p class="small">⬇ ${a.downloads||0} downloads · ${esc(a.size||'')} ${a.category?'· '+esc(a.category):''}</p>
 <button onclick="event.stopPropagation();openApp('${a.id}')">View Details</button>
 <a class="btn ghost" href="/api/download/${a.id}" onclick="event.stopPropagation()">Download APK</a></article>`}
 function renderApps(){let q=($('q').value||'').toLowerCase();
 let list=apps.filter(a=>a.published&&(cat=='All'||a.category==cat)&&(a.name+' '+a.description+' '+(a.category||'')).toLowerCase().includes(q));
-list.sort((a,b)=>sortBy=='name'?a.name.localeCompare(b.name):sortBy=='rating'?(b.rating||0)-(a.rating||0):(b.downloads||0)-(a.downloads||0));
+list.sort((a,b)=>sortBy=='name'?a.name.localeCompare(b.name):sortBy=='rating'?(b.rating||0)-(a.rating||0):sortBy=='downloads'?(b.downloads||0)-(a.downloads||0):appDate(b)-appDate(a));
 $('apps').innerHTML=list.map(appCard).join('')||'<div class="card">No apps found.</div>';
 $('liveCount').textContent='· '+list.length+' apps · live'}
-function renderLatest(){let a=apps.filter(x=>x.published).sort((x,y)=>new Date(y.updated||0)-new Date(x.updated||0))[0];if(!a)return;
+function appDate(a){return new Date(a.createdAt||a.addedAt||a.updated||a.updatedAt||0).getTime()||0}
+function renderLatest(){let a=apps.filter(x=>x.published).sort((x,y)=>appDate(y)-appDate(x))[0];if(!a)return;
 $('latest').innerHTML=`<h2 class="sec">Latest Release</h2><div class="card latest"><img src="${esc(a.icon)}">
 <div style="flex:1;min-width:220px"><span class="badge">LATEST</span><h3 style="margin:6px 0">${esc(a.name)} v${esc(a.version)}</h3>
-<p class="muted">${esc(a.short||a.description)}</p></div>
+</div>
 <button onclick="openApp('${a.id}')">View</button><a class="btn" href="/api/download/${a.id}">⬇ Download APK ${esc(a.size||'')}</a></div>`}
 function renderCeo(){let pub=apps.filter(a=>a.published);
 $('ceostats').innerHTML=[[pub.length,'Apps'],[pub.reduce((n,a)=>n+(a.downloads||0),0),'Downloads'],
@@ -369,7 +369,7 @@ $('detail').innerHTML=`
 <div class="stat"><b>${esc(a.updated||'—')}</b>Updated</div></div></div>
 
 <h2 class="sec">Preview Pictures</h2>
-<div class="gallery">${(a.screenshots||[]).map(s=>`<img src="${esc(s)}" alt="${esc(a.name)} preview" onclick="lb('${esc(s)}',${JSON.stringify(a.screenshots)})">`).join('')||'<p class="muted">No previews</p>'}</div>
+<div class="gallery">${(a.screenshots||[]).map((s,i)=>`<img src="${esc(s)}" alt="${esc(a.name)} preview" style="cursor:zoom-in" onclick="lbAt('${a.id}',${i})">`).join('')||'<p class="muted">No previews</p>'}</div>
 
 <div class="card"><h2>About this app</h2><p style="line-height:1.7">${esc(a.description)}</p>
 ${a.whatsNew?`<h3>What's New</h3><p>${esc(a.whatsNew)}</p>`:''}
@@ -397,7 +397,7 @@ return`<div style="display:flex;gap:10px;align-items:center;margin:5px 0"><span>
 
 ${rel.length?`<h2 class="sec">More Apps</h2><div class="grid">${rel.map(appCard).join('')}</div>`:''}`;
 go('detail',keepScroll)}
-let lbList=[],lbIdx=0;function lb(src,list){lbList=list||[src];lbIdx=Math.max(0,lbList.indexOf(src));showLb()}
+let lbList=[],lbIdx=0;function lbAt(id,i){let a=apps.find(x=>x.id==id);lbList=(a&&a.screenshots)||[];lbIdx=i||0;if(lbList.length)showLb()}
 function showLb(){$('lbimg').src=lbList[lbIdx];$('lbcount').textContent=(lbIdx+1)+' / '+lbList.length;$('lightbox').style.display='grid'}
 function stepLb(d){lbIdx=(lbIdx+d+lbList.length)%lbList.length;showLb()}
 function closeLb(){$('lightbox').style.display='none'}
