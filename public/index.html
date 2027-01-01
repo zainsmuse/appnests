@@ -335,7 +335,7 @@ let list=apps.filter(a=>a.published&&(cat=='All'||a.category==cat)&&(a.name+' '+
 list.sort((a,b)=>sortBy=='name'?a.name.localeCompare(b.name):sortBy=='rating'?(b.rating||0)-(a.rating||0):sortBy=='downloads'?(b.downloads||0)-(a.downloads||0):appDate(b)-appDate(a));
 $('apps').innerHTML=list.map(appCard).join('')||'<div class="card">No apps found.</div>';
 $('liveCount').textContent='· '+list.length+' apps · live'}
-function appDate(a){return new Date(a.createdAt||a.addedAt||a.updated||a.updatedAt||0).getTime()||0}
+function appDate(a){let d=new Date(a.createdAt||a.addedAt||0).getTime();return d||(apps.indexOf(a)+1)}
 function renderLatest(){let a=apps.filter(x=>x.published).sort((x,y)=>appDate(y)-appDate(x))[0];if(!a)return;
 $('latest').innerHTML=`<h2 class="sec">Latest Release</h2><div class="card latest"><img src="${esc(a.icon)}">
 <div style="flex:1;min-width:220px"><span class="badge">LATEST</span><h3 style="margin:6px 0">${esc(a.name)} v${esc(a.version)}</h3>
